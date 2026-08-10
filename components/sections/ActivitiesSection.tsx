@@ -2,33 +2,52 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  Compass,
+  Sprout,
+  Footprints,
+  Utensils,
+  Heart,
+  Camera,
+  Leaf,
+  Palette,
+  ArrowRight,
+  LucideIcon
+} from "lucide-react";
 
-const ACTIVITIES = [
-  { emoji: "🚜", name: "Tractor Rides", desc: "Scenic rides across sprawling farm estates", color: "#2d6138", light: "#eaf4ec" },
-  { emoji: "🍎", name: "Fruit Picking", desc: "Harvest seasonal mangoes, guavas & chikoo", color: "#d4820a", light: "#fef8ec" },
-  { emoji: "🛶", name: "Coracle Rides", desc: "Glide on the sacred Cauvery River", color: "#1e6091", light: "#e8f4fc" },
-  { emoji: "🏺", name: "Pottery Wheel", desc: "Shape clay with master artisan potters", color: "#b35e1a", light: "#fdf5eb" },
-  { emoji: "🌱", name: "Organic Farming", desc: "Hands-on sowing and composting workshops", color: "#386641", light: "#eaf4ec" },
-  { emoji: "🔥", name: "Campfire Nights", desc: "Stargazing around warm evening firesides", color: "#8c4e00", light: "#fef3e2" },
-  { emoji: "🧘‍♀️", name: "Sunrise Yoga", desc: "Guided yoga on wooden decks at dawn", color: "#6a4c93", light: "#f0ecf9" },
-  { emoji: "🥗", name: "Farm-to-Table", desc: "Authentic Karnataka banana leaf feasts", color: "#3d7d4a", light: "#eaf4ec" },
-  { emoji: "⛺", name: "Tent Camping", desc: "Wilderness overnight camping adventures", color: "#6b3200", light: "#fdf0e5" },
-  { emoji: "🐄", name: "Animal Feeding", desc: "Bond with cows, calves & farm animals", color: "#b35e1a", light: "#fdf5eb" },
-  { emoji: "🎯", name: "Village Games", desc: "Traditional outdoor games for all ages", color: "#d4820a", light: "#fef8ec" },
-  { emoji: "🧗", name: "Rope Courses", desc: "Treetop adventure rope obstacles", color: "#2d6138", light: "#eaf4ec" },
+interface ActivityItem {
+  icon: LucideIcon;
+  name: string;
+  desc: string;
+  color: string;
+  light: string;
+}
+
+// Verified farm activities offered at Disha Farm and Archana Farm (using clean Lucide icons)
+const ACTIVITIES: ActivityItem[] = [
+  { icon: Compass,    name: "Farm & Orchard Walks", desc: "Guided tours through working crops, orchards & greenery", color: "#2d6138", light: "#edf7ef" },
+  { icon: Sprout,     name: "Seasonal Harvesting", desc: "Hands-on harvesting of fresh produce with local farmers", color: "#d4820a", light: "#fef8ec" },
+  { icon: Footprints, name: "Nature Trails",       desc: "Peaceful walking trails through natural farm landscapes", color: "#3d7d4a", light: "#edf7ef" },
+  { icon: Utensils,   name: "Traditional Farm Meals", desc: "Authentic Karnataka woodfire meals served fresh", color: "#b35e1a", light: "#fdf5eb" },
+  { icon: Heart,      name: "Animal Interaction", desc: "Interact warmly with farm cows, calves & livestock", color: "#2d6138", light: "#edf7ef" },
+  { icon: Camera,     name: "Farm Photography",    desc: "Capture the rustic beauty of rural Karnataka scenery", color: "#d4820a", light: "#fef8ec" },
+  { icon: Leaf,       name: "Organic Farming",     desc: "Learn sowing, composting & organic soil care", color: "#3d7d4a", light: "#edf7ef" },
+  { icon: Palette,    name: "Pottery Workshop",    desc: "Traditional clay pottery session with skilled artisans", color: "#b35e1a", light: "#fdf5eb" },
 ];
 
 export default function ActivitiesSection() {
   return (
-    <section id="activities" aria-label="Farm Activities" className="section-padding relative overflow-hidden"
-      style={{ background: "linear-gradient(160deg, #fefcf7 0%, #f0f7f1 40%, #fef8ec 100%)" }}
+    <section
+      id="activities"
+      aria-label="Farm Activities"
+      className="section-padding relative overflow-hidden"
+      style={{ background: "linear-gradient(160deg, #fefcf7 0%, #f7f4ed 50%, #fef8ec 100%)" }}
     >
-      {/* Decorative blobs */}
-      <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full pointer-events-none opacity-[0.06]"
-        style={{ background: "radial-gradient(circle, #2d6138, transparent)" }} />
-      <div className="absolute -bottom-32 -right-32 w-[400px] h-[400px] rounded-full pointer-events-none opacity-[0.06]"
-        style={{ background: "radial-gradient(circle, #d4820a, transparent)" }} />
+      {/* Decorative ambient background */}
+      <div
+        className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full pointer-events-none opacity-[0.04]"
+        style={{ background: "radial-gradient(circle, #2d6138, transparent)" }}
+      />
 
       <div className="container-site relative">
         {/* Header */}
@@ -37,76 +56,50 @@ export default function ActivitiesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.7 }}
-          className="text-center max-w-3xl mx-auto mb-16"
+          className="text-center max-w-3xl mx-auto mb-14"
         >
-          <span className="section-label mb-5">Farm Activities</span>
-          <h2 className="display-heading mt-5 mb-5">
-            Experiences That Make
-            <br /><em>Lasting Memories</em>
+          <span className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#edf7ef] text-[#2d6138] border border-[#9dcea8] mb-4 inline-block">
+            Authentic Farm Activities
+          </span>
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-[#0d1f0e] mb-4">
+            Curated Experiences at Our Farms
           </h2>
-          <p className="text-[#6b7280] leading-relaxed max-w-2xl mx-auto">
-            From thrilling adventures to peaceful wellness retreats — every Agriyana
-            experience is designed to delight every member of your family.
+          <div className="w-16 h-0.5 bg-[#d4820a] mx-auto mb-4" />
+          <p className="text-[#5c685d] text-sm leading-relaxed max-w-2xl mx-auto">
+            From guided orchard walks and seasonal harvesting to traditional pottery and woodfire dining — every activity is rooted in Karnataka&apos;s rich agricultural heritage.
           </p>
         </motion.div>
 
-        {/* Premium activity grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5">
-          {ACTIVITIES.map((act, i) => (
-            <motion.div
-              key={act.name}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-20px" }}
-              transition={{ duration: 0.5, delay: i * 0.045, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative rounded-2xl overflow-hidden cursor-default"
-              style={{
-                background: "#fff",
-                border: "1px solid #f0e8d8",
-                boxShadow: "0 2px 12px rgba(0,0,0,0.04)",
-                transition: "all 0.35s cubic-bezier(0.25,0.46,0.45,0.94)",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.transform = "translateY(-8px) scale(1.01)";
-                el.style.boxShadow = `0 20px 48px rgba(0,0,0,0.10), 0 0 0 1.5px ${act.color}50`;
-                el.style.borderColor = act.color + "40";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.transform = "";
-                el.style.boxShadow = "0 2px 12px rgba(0,0,0,0.04)";
-                el.style.borderColor = "#f0e8d8";
-              }}
-            >
-              {/* Top accent bar */}
-              <div className="h-1 w-0 group-hover:w-full transition-all duration-500 rounded-t-2xl"
-                style={{ background: `linear-gradient(90deg, ${act.color}, transparent)` }} />
-
-              <div className="p-5 text-center">
-                {/* Emoji with bg circle */}
-                <div
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-transform duration-400 group-hover:scale-110 group-hover:rotate-3"
-                  style={{ background: act.light, fontSize: "1.75rem" }}
-                >
-                  {act.emoji}
+        {/* Verified Activity Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+          {ACTIVITIES.map((act, i) => {
+            const Icon = act.icon;
+            return (
+              <motion.div
+                key={act.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-20px" }}
+                transition={{ duration: 0.5, delay: i * 0.05 }}
+                className="bg-white rounded-2xl p-6 border border-[#e2d5bc] shadow-sm hover:shadow-md transition-all text-center flex flex-col items-center justify-between group"
+              >
+                <div>
+                  <div
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 shadow-inner"
+                    style={{ background: act.light, border: `1px solid ${act.color}30` }}
+                  >
+                    <Icon className="w-6 h-6" style={{ color: act.color }} />
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-[#0d1f0e] mb-2 group-hover:text-[#2d6138] transition-colors">
+                    {act.name}
+                  </h3>
+                  <p className="text-[#5c685d] text-xs leading-relaxed">
+                    {act.desc}
+                  </p>
                 </div>
-
-                <div className="font-bold text-[#0d1f0e] text-sm mb-1.5 transition-colors duration-200 group-hover:text-[#2d6138]">
-                  {act.name}
-                </div>
-                <div className="text-[#9ca3af] text-xs leading-relaxed hidden sm:block">
-                  {act.desc}
-                </div>
-              </div>
-
-              {/* Bottom tag */}
-              <div
-                className="absolute bottom-0 left-0 right-0 h-0.5 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 rounded-b-2xl"
-                style={{ background: act.color }}
-              />
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* CTA */}
@@ -115,11 +108,14 @@ export default function ActivitiesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mt-14"
+          className="text-center mt-12"
         >
-          <Link href="/farms" className="btn btn-primary text-sm uppercase tracking-wider font-bold py-4 px-10 shadow-lg">
-            Explore All Farm Activities
-            <ArrowRight className="w-4 h-4" />
+          <Link
+            href="/farms"
+            className="btn btn-primary text-xs font-bold uppercase tracking-wider py-3.5 px-8 shadow-md"
+          >
+            View Destination Details
+            <ArrowRight className="w-4 h-4 ml-1" />
           </Link>
         </motion.div>
       </div>

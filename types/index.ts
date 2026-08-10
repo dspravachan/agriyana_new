@@ -64,7 +64,7 @@ export interface Testimonial {
 export interface FarmActivity {
   id: string;
   name: string;
-  emoji: string;
+  icon: string;
   description: string;
   duration?: string;
 }

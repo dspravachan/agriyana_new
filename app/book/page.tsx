@@ -36,6 +36,21 @@ function BookingFormContent() {
   return (
     <div className="pt-28 pb-20 bg-[#fefcf7] min-h-screen">
       <div className="container-site max-w-4xl">
+
+        {/* Official Logo Header */}
+        <div className="flex justify-center mb-8">
+          <Link href="/" aria-label="Agriyana — Back to home">
+            <Image
+              src="/logohg.png"
+              alt="Agriyana — Roots To Routes. Go!"
+              width={160}
+              height={80}
+              className="object-contain"
+              priority
+            />
+          </Link>
+        </div>
+
         {/* Step Indicator */}
         {!isSubmitted && (
           <div className="mb-12">
@@ -111,7 +126,7 @@ function BookingFormContent() {
                     Step 1: Choose Destination Farm
                   </h2>
                   <p className="text-xs text-[#6b7280]">
-                    Select which of our 7 luxury farm sanctuaries you would like to visit.
+                    Select your preferred farm destination for your visit.
                   </p>
                 </div>
 
@@ -293,7 +308,7 @@ function BookingFormContent() {
                     <input
                       type="tel"
                       required
-                      placeholder="+91 98450 12345"
+                      placeholder="+91 99450 51194"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       className="w-full p-3.5 rounded-xl border border-[#f0e8d8] text-sm focus:ring-2 focus:ring-[#2d6138]"

@@ -1,7 +1,25 @@
 export const SITE_NAME = "Agriyana";
-export const SITE_URL = "https://agriyana.in";
+export const SITE_URL = "https://www.agriyana.com";
+export const SITE_TAGLINE = "Connecting People with Farms, Nature & Rural India.";
 export const SITE_DESCRIPTION =
-  "Experience India's premier luxury Agri Tourism network. Reconnect with nature through curated farm stays, organic dining, fruit picking, and serene countryside retreats across Mysuru and Karnataka.";
+  "Agriyana Tourism Private Limited — a pioneering agri-tourism company dedicated to promoting India's rural heritage through immersive farm-based tourism experiences across Karnataka.";
+
+export const CONTACT = {
+  registeredAddress: "#57, SMG Silver Palms, Belavadi, Mysuru – 570018, Karnataka, India",
+  website: "www.agriyana.com",
+  ceo: {
+    name: "Mr. Harsha D. N.",
+    title: "Chief Executive Officer (CEO)",
+    email: "agriyana25@gmail.com",
+    mobile: "+91 99450 51194",
+  },
+  md: {
+    name: "Mr. Naveen R. S.",
+    title: "Managing Director",
+    email: "info@agriyana.com",
+    mobile: "+91 88847 64464",
+  },
+};
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -20,5 +38,5 @@ export const SOCIAL_LINKS = {
   facebook: "https://facebook.com/agriyana",
   youtube: "https://youtube.com/agriyana",
   twitter: "https://twitter.com/agriyana",
-  whatsapp: "https://wa.me/919845012345",
+  whatsapp: "https://wa.me/919945051194",
 };

@@ -7,18 +7,18 @@ import { useRef } from "react";
 import { ArrowRight, Leaf, Droplets, Sun, Award, TreePine } from "lucide-react";
 
 const MILESTONES = [
-  { year: "2008", title: "Founded", desc: "Agriyana began as a single organic farm in Mysuru" },
-  { year: "2014", title: "Network Expanded", desc: "Grew to 4 curated farm destinations across Karnataka" },
-  { year: "2019", title: "Tourism Launch", desc: "Launched premium agri-tourism experiences" },
-  { year: "2024", title: "7 Farms & 25k+ Guests", desc: "Became Karnataka's premier agri-tourism network" },
+  { year: "2008", title: "Founded",          desc: "Agriyana began its agri-tourism mission in Mysuru" },
+  { year: "2014", title: "Network Growth",    desc: "Expanded farm network across Karnataka" },
+  { year: "2019", title: "Tourism Launch",    desc: "Launched curated agri-tourism experiences" },
+  { year: "2024", title: "Growing Network",   desc: "Connecting urban communities with rural Karnataka" },
 ];
 
 const PILLARS = [
-  { icon: Leaf, label: "Certified organic across all farm activities", color: "#2d6138" },
+  { icon: Leaf, label: "Organic and sustainable farm practices", color: "#2d6138" },
   { icon: Droplets, label: "Water-smart irrigation & soil regeneration", color: "#1e6091" },
-  { icon: Sun, label: "Solar-powered infrastructure for net-zero ops", color: "#d4820a" },
-  { icon: Award, label: "Award-winning rural hospitality standards", color: "#b35e1a" },
-  { icon: TreePine, label: "500+ acres of preserved organic farmland", color: "#386641" },
+  { icon: Sun, label: "Solar-powered and eco-conscious operations", color: "#d4820a" },
+  { icon: Award, label: "Guided by national institutional bodies", color: "#b35e1a" },
+  { icon: TreePine, label: "Preserving Karnataka's rich rural heritage", color: "#386641" },
 ];
 
 export default function AboutSection() {
@@ -46,8 +46,8 @@ export default function AboutSection() {
             {/* Main image */}
             <div className="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3] group">
               <Image
-                src="/farms/giridhama/cover.jpg"
-                alt="Agriyana farm — organic farm landscape in Karnataka"
+                src="/farms/disha-farm/cover.jpg"
+                alt="Disha Farm — authentic Karnataka agri-tourism farm landscape"
                 fill
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -92,8 +92,8 @@ export default function AboutSection() {
                 <Award className="w-4.5 h-4.5 text-[#d4820a]" />
               </div>
               <div>
-                <p className="font-bold text-[#0d1f0e] text-xs">Since 2008</p>
-                <p className="text-[#6b7280] text-[11px]">15+ years of trust</p>
+                <p className="font-bold text-[#0d1f0e] text-xs">Established 2024</p>
+                <p className="text-[#6b7280] text-[11px]">Registered in Mysuru</p>
               </div>
             </motion.div>
 
@@ -120,15 +120,15 @@ export default function AboutSection() {
             </h2>
 
             <p className="text-[#4b5563] leading-relaxed mb-4 text-pretty">
-              Agriyana was founded with a simple belief — that the land holds the answers
-              to our most pressing challenges. With over 15 years of experience in Indian
-              agriculture, we bridge the gap between traditional farming wisdom and modern
-              agri-science.
+              Agriyana Tourism Private Limited was founded with a clear purpose — to promote
+              India&apos;s rich rural heritage through authentic, immersive agri-tourism
+              experiences in Karnataka.
             </p>
             <p className="text-[#4b5563] leading-relaxed mb-8 text-pretty">
-              From helping farmers transition to organic methods, to creating immersive
-              rural tourism experiences for city families — everything we do is guided by
-              a deep respect for nature, community, and the future.
+              From helping farming communities connect with urban visitors, to creating
+              meaningful educational farm experiences for schools, families, and corporate
+              groups — everything we do is guided by a deep respect for nature, community,
+              and sustainable rural livelihoods.
             </p>
 
             {/* Feature list */}

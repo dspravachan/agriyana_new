@@ -13,9 +13,19 @@ import {
   ShieldCheck,
   Phone,
   Mail,
-  ChevronRight
+  ChevronRight,
+  Compass,
+  Sprout,
+  Footprints,
+  Utensils,
+  Heart,
+  Camera,
+  Leaf,
+  Palette,
+  Flame,
 } from "lucide-react";
 import { FARMS, getFarmBySlug } from "@/lib/farms";
+import ReviewForm from "@/components/reviews/ReviewForm";
 import StickyBookButton from "@/components/ui/StickyBookButton";
 
 interface Props {
@@ -102,8 +112,8 @@ export default async function FarmPage({ params }: Props) {
               {farm.identity}
             </span>
             <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold text-white">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-              4.9 (120+ reviews)
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
+              Verified Agriyana Destination
             </span>
           </div>
 
@@ -250,24 +260,30 @@ export default async function FarmPage({ params }: Props) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {farm.activities.map((act) => (
-              <div
-                key={act.id}
-                className="bg-white p-6 rounded-2xl border border-[#f0e8d8] shadow-sm flex items-start gap-4 hover:shadow-md transition-shadow"
-              >
-                <span className="text-4xl p-3 rounded-2xl bg-[#edf7ef] shrink-0">
-                  {act.emoji}
-                </span>
-                <div>
-                  <h3 className="font-serif text-lg font-bold text-[#122214] mb-1">
-                    {act.name}
-                  </h3>
-                  <p className="text-[#6b7280] text-sm leading-relaxed">
-                    {act.description}
-                  </p>
+            {farm.activities.map((act) => {
+              const ICON_MAP: Record<string, React.ElementType> = {
+                Compass, Sprout, Footprints, Utensils, Heart, Camera, Leaf, Palette, Flame,
+              };
+              const IconComponent = ICON_MAP[act.icon] || Compass;
+              return (
+                <div
+                  key={act.id}
+                  className="bg-white p-6 rounded-2xl border border-[#e2d5bc] shadow-sm flex items-start gap-4 hover:shadow-md transition-shadow"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#edf7ef] border border-[#9dcea8] flex items-center justify-center shrink-0">
+                    <IconComponent className="w-6 h-6 text-[#2d6138]" />
+                  </div>
+                  <div>
+                    <h3 className="font-serif text-lg font-bold text-[#122214] mb-1">
+                      {act.name}
+                    </h3>
+                    <p className="text-[#6b7280] text-sm leading-relaxed">
+                      {act.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -438,39 +454,19 @@ export default async function FarmPage({ params }: Props) {
         </div>
       </section>
 
-      {/* ── 8. REVIEWS & BOOKING CTA ────────────────────────────────────── */}
+      {/* ── 8. GUEST REVIEWS & BOOKING CTA ──────────────────────────────── */}
       <section className="section-padding bg-[#fefcf7]">
-        <div className="container-site text-center max-w-3xl">
-          <span className="section-label mb-3">Guest Experiences</span>
-          <h2 className="display-heading mb-8">What Visitors Say</h2>
+        <div className="container-site max-w-4xl">
+          {/* Review Submission Form */}
+          <ReviewForm farmSlug={farm.slug} farmName={farm.name} />
 
-          <div className="space-y-6 mb-12">
-            {farm.reviews.map((rev) => (
-              <blockquote
-                key={rev.id}
-                className="p-8 rounded-3xl bg-white border border-[#f0e8d8] shadow-md text-left"
-              >
-                <div className="flex items-center gap-1 text-amber-400 mb-3">
-                  {[...Array(rev.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="font-serif text-lg text-[#122214] italic mb-4">
-                  &ldquo;{rev.comment}&rdquo;
-                </p>
-                <div className="text-xs text-[#6b7280]">
-                  <strong className="text-[#122214]">{rev.name}</strong> • {rev.visitType} ({rev.date})
-                </div>
-              </blockquote>
-            ))}
-          </div>
-
-          <div className="p-10 rounded-3xl gradient-terra text-white text-center shadow-2xl">
+          {/* Booking CTA Card */}
+          <div className="mt-16 p-10 sm:p-12 rounded-3xl gradient-terra text-white text-center shadow-2xl">
             <h3 className="font-serif text-3xl sm:text-4xl font-normal mb-4 text-white">
-              Ready to Visit {farm.name}?
+              Ready to Experience {farm.name}?
             </h3>
             <p className="text-white/85 text-sm max-w-xl mx-auto mb-8">
-              Book your day visit or farm stay experience today. Limited daily guest entries for maximum serenity.
+              Book your day visit or farm stay experience today. Limited daily guest entries for maximum serenity and personal attention.
             </p>
             <Link
               href={`/book?farm=${farm.slug}`}

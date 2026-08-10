@@ -4,74 +4,72 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, ChevronDown, MapPin, ShieldCheck, Calendar, Star, Users } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin, ShieldCheck, Calendar, Users } from "lucide-react";
 
+// ─── HERO SLIDES ──────────────────────────────────────────────────────────────
+// Exactly 4 slides: 2 × Disha Farm (Priority 1), 2 × Archana Farm (Priority 2)
 const HERO_SLIDES = [
   {
-    id: "slide-1",
-    eyebrow: "🌿 Karnataka's Finest Agri Tourism",
-    heading: "Escape to Pure",
-    headingAccent: "Countryside Serenity",
-    sub: "7 curated organic farms, heritage cottages, coracle rides & farm-to-table dining. Minutes from Mysuru.",
-    image: "/farms/kotekere-farms/cover.jpg",
-    imageAlt: "Wilderness nature lake view at Kotekere Farms",
-    farmSlug: "kotekere-farms",
-    farmName: "Kotekere Farms",
-    farmTag: "Nature Adventure",
+    id: "disha-1",
+    eyebrow: "🌾 Karnataka Agri Tourism — Primary Destination",
+    heading: "Discover Authentic",
+    headingAccent: "Farm Life at Disha",
+    sub: "Immerse yourself in genuine Karnataka rural life — guided farm walks, seasonal harvesting, traditional woodfire meals, and peaceful nature trails.",
+    image: "/farms/disha-farm/img1.jpg",
+    imageAlt: "Lush green farm fields at Disha Farm near Mysuru",
+    farmSlug: "disha-farm",
+    farmName: "Disha Farm",
+    farmTag: "Primary Destination",
     color: "#2d6138",
   },
   {
-    id: "slide-2",
-    eyebrow: "🛶 Cauvery Riverside — Sacred Waters",
-    heading: "Serene Waterside",
-    headingAccent: "Living & Coracle Rides",
-    sub: "Wake up to river breeze, sugarcane harvesting, angling, and peaceful riverside cottage stays.",
-    image: "/farms/cauvery-farm/cover.jpg",
-    imageAlt: "Tranquil Cauvery riverbank retreat",
-    farmSlug: "cauvery-farm",
-    farmName: "Cauvery Farm",
-    farmTag: "Riverside Experience",
-    color: "#1e6091",
+    id: "disha-2",
+    eyebrow: "🌿 Disha Farm — Where Nature Meets Agriculture",
+    heading: "Experience the Soul",
+    headingAccent: "of Karnataka's Farms",
+    sub: "Walk through working farm fields, meet local farmers, harvest fresh produce, and savour an authentic farm-to-table experience unlike any other.",
+    image: "/farms/disha-farm/img2.jpg",
+    imageAlt: "Natural farm landscape at Disha Farm — rural Karnataka",
+    farmSlug: "disha-farm",
+    farmName: "Disha Farm",
+    farmTag: "Featured Farm",
+    color: "#2d6138",
   },
   {
-    id: "slide-3",
-    eyebrow: "🏺 Sandya Krishna — Heritage Village",
-    heading: "Immerse in Timeless",
-    headingAccent: "Karnataka Heritage",
-    sub: "Bullock cart rides, potter's wheel crafts, ancestral haveli stays, and authentic royal thali feasts.",
-    image: "/farms/sandya-krishna/cover.jpg",
-    imageAlt: "Restored terracotta heritage courtyard",
-    farmSlug: "sandya-krishna",
-    farmName: "Sandya Krishna",
-    farmTag: "Heritage Village",
-    color: "#b35e1a",
+    id: "archana-1",
+    eyebrow: "🍃 Archana Farm — Signature Destination",
+    heading: "A Serene Escape to",
+    headingAccent: "Archana's Orchards",
+    sub: "Wander through lush organic orchards, enjoy farm-to-table gourmet dining, and breathe in the fresh countryside air of Mysuru's finest farm retreat.",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1600&q=85",
+    imageAlt: "Golden organic farm fields at Archana Farm, Karnataka",
+    farmSlug: "archana-farm",
+    farmName: "Archana Farm",
+    farmTag: "Signature Stay",
+    color: "#3d7d4a",
   },
   {
-    id: "slide-4",
-    eyebrow: "🧘‍♀️ Divine Touch — Wellness Sanctuary",
-    heading: "Renew Your Soul",
-    headingAccent: "in Nature's Embrace",
-    sub: "Ayurvedic herb gardens, sunrise yoga pavilions, detox organic cuisine, and silent meditation trails.",
-    image: "/farms/divine-touch/cover.jpg",
-    imageAlt: "Serene meditation deck at Divine Touch wellness farm",
-    farmSlug: "divine-touch",
-    farmName: "Divine Touch",
-    farmTag: "Wellness Retreat",
-    color: "#6a4c93",
+    id: "archana-2",
+    eyebrow: "🌱 Archana Farm — Organic Farm Heritage",
+    heading: "Where Organic Living",
+    headingAccent: "Meets Rustic Elegance",
+    sub: "From pottery workshops to traditional village meals — Archana Farm delivers an unforgettable blend of rural heritage and modern farm hospitality.",
+    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1600&q=85",
+    imageAlt: "Organic vegetable harvest at Archana Farm near Mysuru",
+    farmSlug: "archana-farm",
+    farmName: "Archana Farm",
+    farmTag: "Organic Heritage",
+    color: "#3d7d4a",
   },
 ];
 
+// ─── BOTTOM STATS PILLS ───────────────────────────────────────────────────────
 const STATS = [
-  { icon: MapPin, label: "15–35 mins from Mysuru", value: "Prime Location" },
-  { icon: ShieldCheck, label: "100% Certified Organic", value: "All Farms" },
-  { icon: Users, label: "Happy Guests", value: "25,000+" },
-  { icon: Star, label: "Avg Guest Rating", value: "4.9 ★" },
+  { icon: MapPin,      label: "near Mysuru, Karnataka",         value: "2 Destinations" },
+  { icon: ShieldCheck, label: "Guided by National Institutions", value: "Credible"       },
+  { icon: Users,       label: "Schools, Families & Corporates", value: "All Groups"      },
+  { icon: Calendar,    label: "Agri-Tourism Experiences",       value: "Book Direct"     },
 ];
-
-const staggerChild = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0 },
-};
 
 export default function HeroSection() {
   const [current, setCurrent] = useState(0);
@@ -96,6 +94,9 @@ export default function HeroSection() {
     setTimeout(() => setIsAutoplay(true), 12000);
   };
 
+  const goNext = () => goTo((current + 1) % HERO_SLIDES.length);
+  const goPrev = () => goTo((current - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+
   const slide = HERO_SLIDES[current];
 
   return (
@@ -104,15 +105,15 @@ export default function HeroSection() {
       aria-label="Agriyana Hero"
       className="relative w-full h-screen min-h-[640px] max-h-[1100px] flex flex-col overflow-hidden bg-[#071209]"
     >
-      {/* ── Background Images ───────────────────────────────────────── */}
+      {/* ── Background Images — crossfade + slow zoom ────────────────── */}
       <AnimatePresence mode="sync">
         <motion.div
           key={slide.id + "-bg"}
           className="absolute inset-0 z-0"
-          initial={{ opacity: 0, scale: 1.06 }}
+          initial={{ opacity: 0, scale: 1.08 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <Image
             src={slide.image}
@@ -133,19 +134,17 @@ export default function HeroSection() {
       <div className="absolute inset-0 z-10" style={{
         background: "linear-gradient(to top, rgba(7,18,9,0.98) 0%, rgba(7,18,9,0.4) 30%, transparent 60%)"
       }} />
-      {/* Top vignette for nav */}
       <div className="absolute inset-0 z-10" style={{
         background: "linear-gradient(to bottom, rgba(7,18,9,0.5) 0%, transparent 25%)"
       }} />
 
-      {/* ── Floating organic decorations ────────────────────────────── */}
+      {/* ── Floating ambient decoration ──────────────────────────────── */}
       <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
         <div
           className="absolute w-96 h-96 rounded-full opacity-5"
           style={{
             background: "radial-gradient(circle, #5fa06c, transparent)",
-            top: "20%",
-            right: "10%",
+            top: "20%", right: "10%",
             filter: "blur(40px)",
             animation: "float 8s ease-in-out infinite",
           }}
@@ -154,8 +153,7 @@ export default function HeroSection() {
           className="absolute w-64 h-64 rounded-full opacity-8"
           style={{
             background: "radial-gradient(circle, #d4820a, transparent)",
-            top: "40%",
-            right: "20%",
+            top: "40%", right: "20%",
             filter: "blur(60px)",
             animation: "floatReverse 10s ease-in-out infinite",
           }}
@@ -253,11 +251,23 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ── Bottom Stats Bar ─────────────────────────────────────────── */}
+      {/* ── Bottom Controls Bar ──────────────────────────────────────── */}
       <div className="relative z-20 container-site pb-8">
-        {/* Slide controls */}
         <div className="flex items-center justify-between flex-wrap gap-4">
+
+          {/* Dot nav + prev/next */}
           <div className="flex items-center gap-3">
+            {/* Prev arrow */}
+            <button
+              onClick={goPrev}
+              aria-label="Previous slide"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all"
+              style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)" }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+
+            {/* Dots */}
             {HERO_SLIDES.map((s, idx) => (
               <button
                 key={s.id}
@@ -274,6 +284,17 @@ export default function HeroSection() {
                 suppressHydrationWarning
               />
             ))}
+
+            {/* Next arrow */}
+            <button
+              onClick={goNext}
+              aria-label="Next slide"
+              className="w-9 h-9 rounded-full flex items-center justify-center text-white/60 hover:text-white transition-all"
+              style={{ background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.12)" }}
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+
             <span className="text-white/50 text-xs font-mono ml-1">
               {String(current + 1).padStart(2, "0")} / {String(HERO_SLIDES.length).padStart(2, "0")}
             </span>
@@ -300,14 +321,12 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ── Scroll Indicator ─────────────────────────────────────────── */}
+      {/* ── Scroll Indicator (mobile) ────────────────────────────────── */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 md:hidden">
-        <ChevronDown
-          className="w-6 h-6 text-white/40 animate-scroll-bounce"
-        />
+        <ChevronDown className="w-6 h-6 text-white/40 animate-scroll-bounce" />
       </div>
 
-      {/* ── Farm Name Badge ──────────────────────────────────────────── */}
+      {/* ── Farm Name Badge (desktop) ────────────────────────────────── */}
       <AnimatePresence mode="wait">
         <motion.div
           key={slide.id + "-badge"}

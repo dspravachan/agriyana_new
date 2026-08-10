@@ -26,13 +26,8 @@ const jsonLd = {
   url: SITE_URL,
   description: SITE_DESCRIPTION,
   includesAttraction: [
-    { "@type": "TouristAttraction", name: "Archana Farm — Flagship Destination" },
-    { "@type": "TouristAttraction", name: "Giridhama — Countryside Escape" },
-    { "@type": "TouristAttraction", name: "Cauvery Farm — Riverside Experience" },
-    { "@type": "TouristAttraction", name: "Hosachiguru — Sustainable Organic Living" },
-    { "@type": "TouristAttraction", name: "Sandya Krishna — Heritage Village Experience" },
-    { "@type": "TouristAttraction", name: "Kotekere Farms — Nature Adventure" },
-    { "@type": "TouristAttraction", name: "Divine Touch — Wellness Retreat" }
+    { "@type": "TouristAttraction", name: "Disha Farm — Primary Agri Tourism Destination" },
+    { "@type": "TouristAttraction", name: "Archana Farm — Signature Agri Tourism Destination" },
   ],
   address: {
     "@type": "PostalAddress",

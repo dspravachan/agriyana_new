@@ -7,7 +7,7 @@ import { ChevronDown, HelpCircle } from "lucide-react";
 const FAQS = [
   {
     question: "What is included in a Day Visit package?",
-    answer: "Day Visit packages include traditional welcome drinks, guided 50-acre farm tours, interactive activities (tractor rides, fruit picking, animal feeding), an authentic woodfire organic banana-leaf lunch, and evening tea with fresh farm snacks."
+    answer: "Day Visit packages include traditional welcome drinks, guided farm tours, interactive activities (guided farm walks, seasonal harvesting, animal feeding), an authentic woodfire organic banana-leaf lunch, and evening tea with fresh farm snacks."
   },
   {
     question: "How far are the farms from Mysuru and Bengaluru?",
@@ -27,7 +27,7 @@ const FAQS = [
   },
   {
     question: "Are pets allowed at the farm destinations?",
-    answer: "Yes, Archana Farm and Giridhama welcome well-behaved pets! Please notify us during booking so we can arrange suitable cottage accommodations."
+    answer: "Our farms are nature-friendly spaces. Please contact us directly when booking to enquire about pet policies and available accommodations."
   }
 ];
 
@@ -63,7 +63,7 @@ export default function FaqSection() {
             <em>Before Your Farm Visit</em>
           </h2>
           <p className="text-[#6b7280] text-sm leading-relaxed max-w-xl mx-auto">
-            Can&apos;t find your answer? <a href="tel:+919845012345" className="text-[#2d6138] font-semibold hover:underline">Call our team</a> anytime.
+            Can&apos;t find your answer? <a href="tel:+919945051194" className="text-[#2d6138] font-semibold hover:underline">Call our team</a> anytime.
           </p>
         </motion.div>
 

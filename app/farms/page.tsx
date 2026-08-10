@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, Star, ArrowRight } from "lucide-react";
+import { MapPin, ShieldCheck, ArrowRight } from "lucide-react";
 import { FARMS } from "@/lib/farms";
 import { SITE_NAME } from "@/constants";
 
 export const metadata: Metadata = {
-  title: `Explore Farm Destinations | ${SITE_NAME} Agri Tourism`,
-  description: "Browse 7 luxury agri tourism farm destinations across Mysuru and Karnataka. Riverside, hilltop, organic living, heritage, and wellness sanctuaries.",
+  title: `Our Farm Destinations | ${SITE_NAME} Agri Tourism`,
+  description: "Explore Agriyana's two curated agri-tourism destinations near Mysuru, Karnataka — Disha Farm and Archana Farm. Authentic farm experiences for families, schools, and corporates.",
 };
 
 export default function FarmsListingPage() {
@@ -17,20 +17,21 @@ export default function FarmsListingPage() {
       <section className="section-padding bg-[#122214] text-white">
         <div className="container-site text-center max-w-3xl">
           <span className="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-[#9dcea8] mb-4 inline-block">
-            Our Destination Network
+            Our Destinations
           </span>
           <h1 className="font-serif text-4xl sm:text-6xl font-normal text-white mb-6">
-            Explore 7 Farm Destinations
+            Two Curated Farm Destinations
           </h1>
           <p className="text-white/80 text-base font-light leading-relaxed">
-            Discover our collection of curated organic havens across Karnataka. Each destination offers its own unique identity, activities, and eco-cottages.
+            Agriyana operates two authentic agri-tourism destinations near Mysuru, Karnataka.
+            Disha Farm is our primary destination and Archana Farm is our signature retreat.
           </p>
         </div>
       </section>
 
-      {/* Farm Cards */}
+      {/* Farm Cards — centred 2-column */}
       <section className="section-padding container-site">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {FARMS.map((farm) => (
             <article
               key={farm.id}
@@ -42,7 +43,7 @@ export default function FarmsListingPage() {
                     src={farm.coverImage}
                     alt={farm.coverImageAlt}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4">
                     <span
@@ -53,8 +54,8 @@ export default function FarmsListingPage() {
                     </span>
                   </div>
                   <div className="absolute top-4 right-4 flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-xs font-bold text-[#122214]">
-                    <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                    <span>4.9</span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#2d6138]" />
+                    <span>Verified</span>
                   </div>
                 </div>
 
@@ -72,8 +73,9 @@ export default function FarmsListingPage() {
 
                   <div className="flex flex-wrap gap-1.5 mb-6">
                     {farm.activities.slice(0, 3).map((act) => (
-                      <span key={act.id} className="px-2.5 py-1 rounded-lg bg-[#edf7ef] text-[#2d6138] text-[11px] font-medium">
-                        {act.emoji} {act.name}
+                      <span key={act.id} className="px-2.5 py-1 rounded-lg bg-[#edf7ef] text-[#2d6138] text-[11px] font-medium flex items-center gap-1">
+                        <span>•</span>
+                        <span>{act.name}</span>
                       </span>
                     ))}
                   </div>
@@ -81,10 +83,9 @@ export default function FarmsListingPage() {
               </div>
 
               <div className="p-6 pt-0 border-t border-[#f0e8d8] flex items-center justify-between mt-auto">
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-[#6b7280] block">Day Visit</span>
-                  <span className="text-lg font-bold text-[#122214]">{farm.packages[0]?.price}</span>
-                </div>
+                <span className="text-xs text-[#6b7280] italic">
+                  Contact us for visit details
+                </span>
                 <Link
                   href={`/farms/${farm.slug}`}
                   className="btn btn-primary text-xs font-bold py-2.5 px-5"

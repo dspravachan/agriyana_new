@@ -28,7 +28,7 @@ export default function GalleryPage() {
             Agri Tourism Gallery
           </h1>
           <p className="text-white/80 text-base font-light leading-relaxed">
-            Immerse yourself in authentic moments across our 7 farm havens—from sunrise valley views to pottery workshops, organic harvest feasts, and serene waterside cottages.
+            Immerse yourself in authentic moments across our farm destinations—from green fields to pottery workshops, organic harvest feasts, and serene rural stays.
           </p>
         </div>
       </section>

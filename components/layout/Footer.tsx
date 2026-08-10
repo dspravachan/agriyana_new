@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Leaf, MapPin, Phone, Mail, Share2, ExternalLink, Play, MessageCircle } from "lucide-react";
-import { NAV_LINKS, SITE_NAME, SOCIAL_LINKS, SITE_DESCRIPTION } from "@/constants";
+import Image from "next/image";
+import { MapPin, Phone, Mail, Share2, ExternalLink, Play, MessageCircle } from "lucide-react";
+import { NAV_LINKS, SITE_NAME, SOCIAL_LINKS, SITE_DESCRIPTION, SITE_TAGLINE, CONTACT } from "@/constants";
 import { FARMS } from "@/lib/farms";
 
 const EXPERIENCE_LINKS = [
@@ -92,35 +93,23 @@ export default function Footer() {
 
           {/* Col 1 — Brand */}
           <div>
-            <Link href="/" className="flex items-center gap-3 mb-6 group" aria-label={`${SITE_NAME} home`}>
-              <span
-                className="w-11 h-11 rounded-2xl flex items-center justify-center group-hover:scale-105 transition-transform"
-                style={{ background: "linear-gradient(135deg, #2d6138, #1b3d1e)", boxShadow: "0 4px 16px rgba(45,97,56,0.4)" }}
-              >
-                <svg
-                  viewBox="0 0 100 100"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-6 h-6 text-white"
-                >
-                  <path
-                    d="M 50 12 L 15 88 L 32 88 L 50 48 L 68 88 L 85 88 L 50 12 Z"
-                    fill="currentColor"
-                  />
-                  <path
-                    d="M 36 68 L 64 68 L 50 38 Z"
-                    fill="#071209"
-                  />
-                  <rect x="34" y="66" width="32" height="6" fill="currentColor" rx="1" />
-                </svg>
-              </span>
-              <div className="flex flex-col leading-none">
-                <span className="font-serif font-bold text-2xl text-white">{SITE_NAME}</span>
-                <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-[#93c49e] mt-1">Roots To Routes. Go!</span>
+            <Link href="/" className="inline-flex mb-6 group" aria-label={`${SITE_NAME} home`}>
+              <div className="transition-opacity duration-200 group-hover:opacity-80">
+                {/* Official white logo — reads perfectly on dark footer */}
+                <Image
+                  src="/logo.png"
+                  alt="Agriyana — Roots To Routes. Go!"
+                  width={110}
+                  height={45}
+                  className="h-10 w-auto object-contain"
+                />
               </div>
             </Link>
 
-            <p className="text-white/40 text-xs leading-relaxed mb-6">{SITE_DESCRIPTION}</p>
+            <p className="text-white/40 text-xs leading-relaxed mb-2 italic">
+              &ldquo;{SITE_TAGLINE}&rdquo;
+            </p>
+            <p className="text-white/30 text-xs leading-relaxed mb-6">{SITE_DESCRIPTION}</p>
 
             {/* Social icons */}
             <div className="flex items-center gap-2.5">
@@ -148,7 +137,7 @@ export default function Footer() {
           <nav aria-label="Footer destinations">
             <h3 className="text-white/90 text-xs font-bold uppercase tracking-[0.18em] mb-6 flex items-center gap-2">
               <span className="w-4 h-px" style={{ background: "linear-gradient(to right, #2d6138, #d4820a)" }} />
-              Our 7 Destinations
+              Our Destinations
             </h3>
             <ul className="space-y-3" role="list">
               {FARMS.map((farm) => (
@@ -210,7 +199,7 @@ export default function Footer() {
                   <MapPin className="w-3.5 h-3.5 text-[#93c49e]" />
                 </div>
                 <span className="text-white/40 leading-relaxed">
-                  Agriyana Tourism Sanctuary,<br />Mysuru-Ooty Highway, Karnataka — 570008
+                  {CONTACT.registeredAddress}
                 </span>
               </li>
               <li className="flex items-center gap-3">
@@ -220,9 +209,14 @@ export default function Footer() {
                 >
                   <Phone className="w-3.5 h-3.5 text-[#93c49e]" />
                 </div>
-                <a href="tel:+919845012345" className="text-white/40 hover:text-[#93c49e] transition-colors">
-                  +91 98450 12345
-                </a>
+                <div className="space-y-0.5">
+                  <a href={`tel:${CONTACT.ceo.mobile.replace(/\s/g, "")}`} className="text-white/40 hover:text-[#93c49e] transition-colors block">
+                    {CONTACT.ceo.mobile} (CEO)
+                  </a>
+                  <a href={`tel:${CONTACT.md.mobile.replace(/\s/g, "")}`} className="text-white/40 hover:text-[#93c49e] transition-colors block">
+                    {CONTACT.md.mobile} (MD)
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-3">
                 <div
@@ -231,9 +225,14 @@ export default function Footer() {
                 >
                   <Mail className="w-3.5 h-3.5 text-[#93c49e]" />
                 </div>
-                <a href="mailto:hello@agriyana.in" className="text-white/40 hover:text-[#93c49e] transition-colors">
-                  hello@agriyana.in
-                </a>
+                <div className="space-y-0.5">
+                  <a href={`mailto:${CONTACT.ceo.email}`} className="text-white/40 hover:text-[#93c49e] transition-colors block">
+                    {CONTACT.ceo.email}
+                  </a>
+                  <a href={`mailto:${CONTACT.md.email}`} className="text-white/40 hover:text-[#93c49e] transition-colors block">
+                    {CONTACT.md.email}
+                  </a>
+                </div>
               </li>
             </ul>
 
@@ -254,7 +253,7 @@ export default function Footer() {
       >
         <div className="container-site flex flex-col sm:flex-row items-center justify-between gap-4 py-6">
           <p className="text-white/25 text-xs">
-            © {year} {SITE_NAME} Agri Tourism Network. All rights reserved.
+            © {year} Agriyana Tourism Private Limited. All rights reserved.
           </p>
           <div className="flex items-center gap-6 text-xs text-white/25">
             <Link href="/privacy-policy" className="hover:text-white/60 transition-colors">Privacy Policy</Link>

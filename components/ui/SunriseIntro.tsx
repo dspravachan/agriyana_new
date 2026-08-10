@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 const STORAGE_KEY = "agriyana_intro_seen";
@@ -478,42 +479,21 @@ export default function SunriseIntro({ onComplete }: { onComplete: () => void })
             animate={{ opacity: isLogo ? 1 : 0 }}
             transition={{ duration: 1.0, ease: "easeOut" }}
           >
-            {/* Logo mark */}
+            {/* Official stacked logo — white variant reads on sunrise sky */}
             <motion.div
-              initial={{ scale: 0.6, y: 24 }}
-              animate={{ scale: isLogo ? 1 : 0.6, y: isLogo ? 0 : 24 }}
+              initial={{ scale: 0.7, y: 24, opacity: 0 }}
+              animate={{ scale: isLogo ? 1 : 0.7, y: isLogo ? 0 : 24, opacity: isLogo ? 1 : 0 }}
               transition={{ duration: 0.9, type: "spring", stiffness: 110, damping: 14 }}
-              className="w-16 h-16 rounded-2xl flex items-center justify-center"
-              style={{
-                background: "linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04))",
-                backdropFilter: "blur(16px)",
-                border: "1px solid rgba(255,255,255,0.28)",
-                boxShadow: "0 8px 32px rgba(212,130,10,0.35), 0 0 0 1px rgba(255,200,80,0.12)",
-              }}
+              style={{ filter: "drop-shadow(0 4px 24px rgba(212,130,10,0.45))" }}
             >
-              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-10 h-10 text-[#f0bc60]">
-                <path d="M 50 12 L 15 88 L 32 88 L 50 48 L 68 88 L 85 88 L 50 12 Z" fill="currentColor" />
-                <path d="M 36 68 L 64 68 L 50 38 Z" fill="#030d1e" />
-                <rect x="34" y="66" width="32" height="6" fill="currentColor" rx="1" />
-              </svg>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: isLogo ? 1 : 0, y: isLogo ? 0 : 18 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-center"
-            >
-              <div
-                className="font-serif font-bold text-4xl text-white tracking-tight"
-                style={{ textShadow: "0 2px 24px rgba(212,130,10,0.55), 0 1px 0 rgba(0,0,0,0.3)" }}
-              >
-                Agriyana
-              </div>
-              <div className="text-xs font-bold tracking-[0.25em] uppercase text-[#f0bc60] mt-1.5"
-                style={{ textShadow: "0 1px 8px rgba(212,130,10,0.4)" }}>
-                Roots To Routes. Go!
-              </div>
+              <Image
+                src="/logo.png"
+                alt="Agriyana — Roots To Routes. Go!"
+                width={180}
+                height={90}
+                className="object-contain"
+                priority
+              />
             </motion.div>
 
             <motion.div

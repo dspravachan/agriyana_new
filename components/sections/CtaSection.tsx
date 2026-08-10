@@ -5,10 +5,10 @@ import { motion } from "framer-motion";
 import { ArrowRight, Calendar, Phone, MapPin, Star, Users, Shield } from "lucide-react";
 
 const TRUST = [
-  { icon: Shield, text: "Instant confirmation" },
-  { icon: Star, text: "4.9 ★ rated experiences" },
-  { icon: Users, text: "25,000+ happy guests" },
-  { icon: MapPin, text: "Free cancellation 24hrs prior" },
+  { icon: Shield, text: "Verified Agri Tourism Destinations" },
+  { icon: MapPin,  text: "Near Mysuru, Karnataka" },
+  { icon: Users,  text: "Families, Schools & Corporates Welcome" },
+  { icon: Star,   text: "Authentic Farm Experiences" },
 ];
 
 export default function CtaSection() {
@@ -82,7 +82,7 @@ export default function CtaSection() {
               <ArrowRight className="w-4 h-4" />
             </Link>
             <a
-              href="tel:+919845012345"
+              href="tel:+919945051194"
               className="btn btn-outline-white text-sm font-semibold py-4 px-8"
             >
               <Phone className="w-4 h-4" />

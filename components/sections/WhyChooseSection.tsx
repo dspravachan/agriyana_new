@@ -13,7 +13,7 @@ const COLORS = [
   { gradient: "linear-gradient(135deg, #fef8ec, #fcefd0)", icon: "#d4820a", glow: "#d4820a20", border: "#f0bc60" },
   { gradient: "linear-gradient(135deg, #fdf5eb, #ecc99a)", icon: "#b35e1a", glow: "#b35e1a20", border: "#da9c60" },
   { gradient: "linear-gradient(135deg, #eaf4ec, #c8e4ce)", icon: "#386641", glow: "#38664120", border: "#5fa06c" },
-  { gradient: "linear-gradient(135deg, #eef0fa, #d8dcf5)", icon: "#4a5ea8", glow: "#4a5ea820", border: "#8893d6" },
+  { gradient: "linear-gradient(135deg, #eaf4ec, #d8e8dc)", icon: "#3d7d4a", glow: "#3d7d4a20", border: "#93c49e" },
   { gradient: "linear-gradient(135deg, #fef8ec, #fcefd0)", icon: "#6b3200", glow: "#6b320020", border: "#e8a030" },
 ];
 

@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ChevronDown, MapPin, Leaf } from "lucide-react";
+import { Menu, X, ChevronDown, MapPin } from "lucide-react";
 import { NAV_LINKS, SITE_NAME } from "@/constants";
 import { FARMS } from "@/lib/farms";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,54 +14,41 @@ function AgriLogo({ scrolled }: { scrolled: boolean }) {
     <Link
       href="/"
       aria-label={`${SITE_NAME} — Home`}
-      className="flex items-center gap-3 group shrink-0"
+      className="flex items-center shrink-0 group py-1"
     >
-      {/* Official Geometric 'A' Emblem */}
-      <div
-        className="relative w-11 h-11 rounded-2xl flex items-center justify-center transition-all duration-400 group-hover:scale-105 overflow-hidden"
-        style={{
-          background: scrolled
-            ? "linear-gradient(135deg, #2d6138, #1b3d1e)"
-            : "rgba(255,255,255,0.12)",
-          border: scrolled ? "none" : "1px solid rgba(255,255,255,0.25)",
-          backdropFilter: !scrolled ? "blur(12px)" : undefined,
-          boxShadow: scrolled ? "0 4px 16px rgba(45,97,56,0.4)" : "none",
-        }}
-      >
-        <svg
-          viewBox="0 0 100 100"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-6 h-6 transition-colors"
-          style={{ color: scrolled ? "#fff" : "#93c49e" }}
-        >
-          {/* Geometric 'A' logo shape */}
-          <path
-            d="M 50 12 L 15 88 L 32 88 L 50 48 L 68 88 L 85 88 L 50 12 Z"
-            fill="currentColor"
-          />
-          <path
-            d="M 36 68 L 64 68 L 50 38 Z"
-            fill={scrolled ? "#1b3d1e" : "#071209"}
-          />
-          <rect x="34" y="66" width="32" height="6" fill="currentColor" rx="1" />
-        </svg>
-      </div>
-
-      {/* Text */}
-      <div className="flex flex-col leading-none">
-        <span
-          className="font-serif font-bold text-xl tracking-tight transition-colors duration-300"
-          style={{ color: scrolled ? "#0d1f0e" : "#fff", textShadow: !scrolled ? "0 1px 8px rgba(0,0,0,0.3)" : "none" }}
-        >
-          {SITE_NAME}
-        </span>
-        <span
-          className="text-[8.5px] font-bold tracking-[0.2em] uppercase transition-colors duration-300 mt-1"
-          style={{ color: scrolled ? "#d4820a" : "rgba(240,188,96,0.9)" }}
-        >
-          Roots To Routes. Go!
-        </span>
+      {/* Official Agriyana logo — white variant on dark/transparent navbar, green variant on scrolled/light navbar */}
+      <div className="relative transition-all duration-300 group-hover:opacity-90 flex items-center h-9 w-[92px]">
+        {/* White logo (transparent navbar over hero) */}
+        <Image
+          src="/logo.png"
+          alt="Agriyana — Roots To Routes. Go!"
+          width={92}
+          height={38}
+          className="h-9 w-auto object-contain transition-all duration-300"
+          style={{
+            opacity: scrolled ? 0 : 1,
+            position: scrolled ? "absolute" : "relative",
+            pointerEvents: scrolled ? "none" : "auto",
+            filter: "drop-shadow(0 1px 4px rgba(0,0,0,0.3))",
+          }}
+          priority
+        />
+        {/* Green logo (scrolled navbar over light background) */}
+        <Image
+          src="/logohg.png"
+          alt="Agriyana — Roots To Routes. Go!"
+          width={92}
+          height={38}
+          className="h-9 w-auto object-contain transition-all duration-300"
+          style={{
+            opacity: scrolled ? 1 : 0,
+            position: scrolled ? "relative" : "absolute",
+            pointerEvents: scrolled ? "auto" : "none",
+            top: 0,
+            left: 0,
+          }}
+          priority
+        />
       </div>
     </Link>
   );
@@ -169,7 +157,7 @@ export default function Navbar() {
                         }}
                       >
                         <div className="px-3 py-2 text-[9px] font-bold tracking-[0.2em] text-[#d4820a] uppercase border-b border-[#f5ecda] mb-2">
-                          Our 7 Farm Havens
+                          Our Farm Destinations
                         </div>
                         <div className="grid grid-cols-1 gap-0.5">
                           {FARMS.map((farm) => (

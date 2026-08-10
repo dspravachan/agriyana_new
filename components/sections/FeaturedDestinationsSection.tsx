@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView, Variants } from "framer-motion";
-import { ArrowRight, MapPin, Star, Clock } from "lucide-react";
+import { motion, Variants } from "framer-motion";
+import { ArrowRight, MapPin, ShieldCheck } from "lucide-react";
 import { FARMS } from "@/lib/farms";
 import { useRef } from "react";
 
@@ -12,13 +12,12 @@ const cardVariants: Variants = {
   show: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, delay: i * 0.1, ease: "easeOut" },
+    transition: { duration: 0.65, delay: i * 0.15, ease: "easeOut" },
   }),
 };
 
 export default function FeaturedDestinationsSection() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <section id="destinations" className="section-padding bg-[#fefcf7] relative">
@@ -39,24 +38,25 @@ export default function FeaturedDestinationsSection() {
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ duration: 0.7 }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <span className="section-label mb-5">Our Farm Network</span>
+          <span className="section-label mb-5">Our Destinations</span>
           <h2 className="display-heading mt-5 mb-5">
-            7 Unique Farm Havens,
+            Two Curated Farm Experiences,
             <br />
-            <em>One Premium Network</em>
+            <em>One Authentic Journey</em>
           </h2>
           <p className="text-[#6b7280] text-base leading-relaxed max-w-2xl mx-auto">
-            Each Agriyana destination offers its own distinct personality—from riverfront walks
-            to hilltop retreats, heritage villages, and wellness sanctuaries.
+            Each Agriyana destination offers a distinct, immersive experience — from primary farm
+            exploration to a signature rural retreat near Mysuru.
           </p>
         </motion.div>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        {/* Cards — side-by-side for 2 farms, centred */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {FARMS.map((farm, i) => (
             <motion.article
               key={farm.id}
@@ -74,7 +74,7 @@ export default function FeaturedDestinationsSection() {
                   alt={farm.coverImageAlt}
                   fill
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   style={{ transitionDuration: "700ms" }}
                 />
                 {/* Overlay */}
@@ -85,7 +85,7 @@ export default function FeaturedDestinationsSection() {
                   }}
                 />
 
-                {/* Top badges */}
+                {/* Priority badge */}
                 <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
                   <span
                     className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest text-white"
@@ -101,12 +101,12 @@ export default function FeaturedDestinationsSection() {
                     className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-[#0d1f0e]"
                     style={{ background: "rgba(255,255,255,0.92)", backdropFilter: "blur(8px)" }}
                   >
-                    <Star className="w-3 h-3 fill-[#d4820a] text-[#d4820a]" />
-                    {farm.stats?.[1]?.value?.replace("★", "") ?? "4.9"}
+                    <ShieldCheck className="w-3 h-3 text-[#2d6138]" />
+                    Verified
                   </div>
                 </div>
 
-                {/* Bottom info */}
+                {/* Farm name */}
                 <div className="absolute bottom-4 left-4 right-4 text-white">
                   <h3 className="font-serif text-2xl font-semibold leading-tight mb-1">
                     {farm.name}
@@ -117,7 +117,7 @@ export default function FeaturedDestinationsSection() {
                   </div>
                 </div>
 
-                {/* Hover CTA overlay */}
+                {/* Hover overlay */}
                 <Link
                   href={`/farms/${farm.slug}`}
                   className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -137,15 +137,15 @@ export default function FeaturedDestinationsSection() {
                 </Link>
               </div>
 
-              {/* Body */}
+              {/* Body — NO PRICES */}
               <div className="p-6 flex-1 flex flex-col">
                 <p className="text-[#6b7280] text-sm leading-relaxed mb-5 line-clamp-2">
                   {farm.description}
                 </p>
 
                 {/* Activity pills */}
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {farm.activities.slice(0, 3).map((act) => (
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {farm.activities.slice(0, 4).map((act) => (
                     <span
                       key={act.id}
                       className="px-2.5 py-1 rounded-lg text-[11px] font-medium"
@@ -154,29 +154,16 @@ export default function FeaturedDestinationsSection() {
                       {act.emoji} {act.name}
                     </span>
                   ))}
-                  {farm.activities.length > 3 && (
-                    <span className="px-2.5 py-1 rounded-lg bg-[#f5ecda] text-[#6b7280] text-[11px] font-medium">
-                      +{farm.activities.length - 3} more
-                    </span>
-                  )}
                 </div>
 
-                {/* Footer */}
+                {/* Footer CTA only — no price */}
                 <div
                   className="mt-auto pt-4 border-t flex items-center justify-between"
                   style={{ borderColor: "#f5ecda" }}
                 >
-                  <div>
-                    <div className="flex items-center gap-1 text-[10px] text-[#6b7280] uppercase font-bold tracking-wider mb-0.5">
-                      <Clock className="w-3 h-3" />
-                      Starts From
-                    </div>
-                    <div className="text-xl font-bold text-[#0d1f0e]">
-                      {farm.packages[0]?.price ?? "₹1,199"}
-                      <span className="text-xs font-normal text-[#6b7280] ml-1">/ day</span>
-                    </div>
-                  </div>
-
+                  <span className="text-xs text-[#6b7280] italic">
+                    Contact us for visit details
+                  </span>
                   <Link
                     href={`/farms/${farm.slug}`}
                     className="btn btn-outline text-[11px] font-bold py-2.5 px-4 group-hover:bg-[#2d6138] group-hover:text-white group-hover:border-[#2d6138] transition-all"
@@ -198,8 +185,8 @@ export default function FeaturedDestinationsSection() {
           transition={{ duration: 0.6 }}
           className="text-center mt-14"
         >
-          <Link href="/farms" className="btn btn-primary text-sm uppercase tracking-wider font-bold py-4 px-10 shadow-lg">
-            View All 7 Farm Destinations
+          <Link href="/book" className="btn btn-primary text-sm uppercase tracking-wider font-bold py-4 px-10 shadow-lg">
+            Book Your Farm Experience
             <ArrowRight className="w-4 h-4" />
           </Link>
         </motion.div>

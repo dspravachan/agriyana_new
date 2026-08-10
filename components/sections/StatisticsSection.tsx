@@ -5,12 +5,12 @@ import { motion, useInView } from "framer-motion";
 import { Map, TreePine, Users, Star, Award, Heart } from "lucide-react";
 
 const STATS_DATA = [
-  { id: "s1", icon: Map,      value: 7,    suffix: "",    label: "Curated Farm Destinations",  color: "#2d6138",  track: "#eaf4ec" },
-  { id: "s2", icon: TreePine, value: 500,  suffix: "+",   label: "Acres of Organic Land",      color: "#3d7d4a",  track: "#eaf4ec" },
-  { id: "s3", icon: Users,    value: 25,   suffix: "k+",  label: "Happy Visitors Served",      color: "#d4820a",  track: "#fef8ec" },
-  { id: "s4", icon: Star,     value: 4.9,  suffix: " ★",  label: "Average Guest Rating",       color: "#e8a030",  track: "#fef3e0" },
-  { id: "s5", icon: Award,    value: 15,   suffix: "+",   label: "Years of Experience",        color: "#a060c8",  track: "#f2ecfd" },
-  { id: "s6", icon: Heart,    value: 100,  suffix: "%",   label: "Certified Organic Farms",    color: "#1e6091",  track: "#e8f4fc" },
+  { id: "s1", icon: Map,      value: 2,    suffix: "",    label: "Curated Farm Destinations",      color: "#2d6138",  track: "#eaf4ec" },
+  { id: "s2", icon: TreePine, value: 4,    suffix: "",    label: "Institutional Guidance Bodies",  color: "#3d7d4a",  track: "#eaf4ec" },
+  { id: "s3", icon: Users,    value: 4,    suffix: "",    label: "Stakeholder Categories",          color: "#d4820a",  track: "#fef8ec" },
+  { id: "s4", icon: Award,    value: 4,    suffix: "",    label: "Core Company Objectives",         color: "#d4820a",  track: "#fef8ec" },
+  { id: "s5", icon: Star,     value: 14,   suffix: "+",   label: "Types of Farm Activities",       color: "#2d6138",  track: "#eaf4ec" },
+  { id: "s6", icon: Heart,    value: 2,    suffix: "",    label: "Main Farm Partners",              color: "#b35e1a",  track: "#fdf5eb" },
 ];
 
 /* Animated radial ring — SVG-based */
@@ -83,9 +83,8 @@ function AnimatedCounter({ value, suffix, prefix, color }: {
   );
 }
 
-// Ring max reference values
 const RING_MAX: Record<string, number> = {
-  s1: 10, s2: 600, s3: 30, s4: 5, s5: 20, s6: 100,
+  s1: 4, s2: 6, s3: 6, s4: 6, s5: 20, s6: 4,
 };
 
 export default function StatisticsSection() {
@@ -118,9 +117,9 @@ export default function StatisticsSection() {
           transition={{ duration: 0.7 }}
           className="text-center mb-16"
         >
-          <span className="section-label section-label-gold mb-5">By The Numbers</span>
+          <span className="section-label section-label-gold mb-5">About Our Company</span>
           <h2 className="section-heading mt-5 text-white mb-4">
-            Our Impact at a{" "}
+            Agriyana at a{" "}
             <em
               className="not-italic"
               style={{
@@ -135,7 +134,7 @@ export default function StatisticsSection() {
             </em>
           </h2>
           <p className="text-white/40 max-w-xl mx-auto text-sm leading-relaxed">
-            Numbers that speak to our commitment to sustainable agri tourism and rural hospitality.
+            Our network, scope, and commitment to sustainable agri-tourism in rural Karnataka.
           </p>
         </motion.div>
 

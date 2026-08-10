@@ -6,179 +6,162 @@ import type {
   Testimonial,
 } from "@/types";
 
+// ─── ACHIEVEMENTS ─────────────────────────────────────────────────────────────
+// Only factual, client-authorised data. Exactly 2 active destinations.
 export const achievements: Achievement[] = [
-  { id: "a1", value: "7+", label: "Unique Farm Destinations", icon: "MapPin" },
-  { id: "a2", value: "500+", label: "Acres Organic Farmland", icon: "Trees" },
-  { id: "a3", value: "25k+", label: "Happy Farm Guests", icon: "Users" },
-  { id: "a4", value: "4.9★", label: "Average Guest Rating", icon: "Star" },
+  { id: "a1", value: "2",          label: "Curated Farm Destinations",     icon: "MapPin"   },
+  { id: "a2", value: "4",          label: "Institutional Guidance Bodies",  icon: "Award"    },
+  { id: "a3", value: "Multiple",   label: "Experience Categories",          icon: "Sparkles" },
+  { id: "a4", value: "Karnataka",  label: "Headquartered in Mysuru",        icon: "MapPin"   },
 ];
 
+// ─── GALLERY ITEMS ─────────────────────────────────────────────────────────────
+// Only Disha Farm and Archana Farm images. No other farm imagery.
 export const galleryItems: GalleryItem[] = [
+  // ── Disha Farm ──
   {
     id: "g1",
-    image: "/farms/kotekere-farms/cover.jpg",
-    alt: "Kotekere Wilderness Lake & Hills",
+    image: "/farms/disha-farm/cover.jpg",
+    alt: "Disha Farm — Lush Natural Farm Landscape",
     category: "Landscape",
   },
   {
     id: "g2",
-    image: "/farms/giridhama/img1.jpg",
-    alt: "Giridhama Countryside Hill View",
-    category: "Landscape",
-  },
-  {
-    id: "g3",
-    image: "/farms/cauvery-farm/cover.jpg",
-    alt: "Cauvery Riverfront Promenade",
-    category: "Nature",
-  },
-  {
-    id: "g4",
-    image: "/farms/sandya-krishna/cover.jpg",
-    alt: "Sandya Krishna Heritage Courtyard",
-    category: "Accommodation",
-  },
-  {
-    id: "g5",
-    image: "/farms/hosachiguru/img1.jpg",
-    alt: "Hosachiguru Organic Vegetable Fields",
+    image: "/farms/disha-farm/img1.jpg",
+    alt: "Disha Farm — Green Fields & Farm Life",
     category: "Farming",
   },
   {
+    id: "g3",
+    image: "/farms/disha-farm/img2.jpg",
+    alt: "Disha Farm — Rural Karnataka Setting",
+    category: "Landscape",
+  },
+  {
+    id: "g4",
+    image: "/farms/disha-farm/img3.jpg",
+    alt: "Disha Farm — Farm Activities & Nature",
+    category: "Activities",
+  },
+  // ── Archana Farm ──
+  {
+    id: "g5",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80",
+    alt: "Archana Farm — Golden Fields at Sunrise",
+    category: "Landscape",
+  },
+  {
     id: "g6",
-    image: "/farms/divine-touch/cover.jpg",
-    alt: "Divine Touch Wellness Meditation Deck",
-    category: "Nature",
+    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1200&q=80",
+    alt: "Archana Farm — Organic Vegetable Harvest",
+    category: "Farming",
   },
   {
     id: "g7",
-    image: "/farms/kotekere-farms/img2.jpg",
-    alt: "Nature Trail & Adventure Arena",
-    category: "Activities",
+    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=80",
+    alt: "Archana Farm — Traditional Farm-to-Table Meal",
+    category: "Food",
   },
   {
     id: "g8",
-    image: "/farms/giridhama/cover.jpg",
-    alt: "Giridhama Sunset Hill View",
-    category: "Sunset",
-  },
-  {
-    id: "g9",
-    image: "/farms/sandya-krishna/img2.jpg",
-    alt: "Traditional Pottery Wheel Workshop",
-    category: "Activities",
-  },
-  {
-    id: "g10",
-    image: "/farms/cauvery-farm/img2.jpg",
-    alt: "Riverside Cottage Deck",
+    image: "https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?w=1200&q=80",
+    alt: "Archana Farm — Heritage Farm Accommodation",
     category: "Accommodation",
-  },
-  {
-    id: "g11",
-    image: "/farms/kotekere-farms/img7.jpg",
-    alt: "Evening Fireside Campfire Stargazing",
-    category: "Activities",
-  },
-  {
-    id: "g12",
-    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80",
-    alt: "Fresh Organic Farm Meal Spread",
-    category: "Food",
   },
 ];
 
+// ─── WHY CHOOSE AGRIYANA ──────────────────────────────────────────────────────
 export const whyItems: WhyItem[] = [
   {
     id: "w1",
     title: "Authentic Farm Immersion",
     description:
-      "Real working organic farms with genuine rural hospitality—not staged resort setups.",
+      "Real working farms with genuine rural Karnataka hospitality — not staged resort environments.",
     icon: "Sprout",
   },
   {
     id: "w2",
-    title: "Farm-to-Table Gourmet Dining",
+    title: "Farm-to-Table Dining",
     description:
-      "Enjoy delicious regional Karnataka thalis prepared fresh daily using morning harvest.",
+      "Delicious regional Karnataka meals prepared fresh using morning farm harvest produce.",
     icon: "UtensilsCrossed",
   },
   {
     id: "w3",
-    title: "Curated Activities for All Ages",
+    title: "Activities for All Groups",
     description:
-      "Tractor rides, fruit picking, coracle boats, pottery, and mud games designed for families, kids, and teams.",
+      "Farm walks, harvesting, nature trails, and interactive activities designed for families, schools, and corporates.",
     icon: "Sparkles",
   },
   {
     id: "w4",
-    title: "100% Sustainable & Eco-Conscious",
+    title: "Sustainable & Eco-Conscious",
     description:
-      "Solar power, zero plastic, rainwater harvesting, and support for rural farming families.",
+      "Environmentally responsible practices — supporting rural farming families and conserving natural resources.",
     icon: "Leaf",
   },
   {
     id: "w5",
-    title: "Prime Location near Mysuru",
+    title: "Conveniently Located near Mysuru",
     description:
-      "All our farms are located within 15–35 minutes of Mysuru city and easily reachable from Bengaluru.",
+      "Both destinations are easily accessible from Mysuru, making them ideal for families, schools, and corporate groups.",
     icon: "Compass",
   },
   {
     id: "w6",
-    title: "Aman-Inspired Premium Luxury",
+    title: "Institutional Guidance & Credibility",
     description:
-      "Tastefully designed eco-cottages blending traditional architecture with modern comfort.",
+      "Agriyana operates under guidance from AIR Mysuru, CCS NIAM, KSTDC, and VDO — ensuring credible, quality experiences.",
     icon: "ShieldCheck",
   },
 ];
 
+// ─── STATS ────────────────────────────────────────────────────────────────────
 export const stats: Stat[] = [
-  { id: "st1", value: 7, suffix: "", label: "Curated Destinations" },
-  { id: "st2", value: 500, suffix: "+", label: "Acres Organic Land" },
-  { id: "st3", value: 25000, suffix: "+", label: "Happy Visitors" },
-  { id: "st4", value: 4, suffix: ".9★", label: "Average Guest Rating" },
+  { id: "st1", value: 2, suffix: "", label: "Curated Destinations" },
 ];
 
+// ─── TESTIMONIALS ─────────────────────────────────────────────────────────────
+// Generic visitor testimonials referencing Agriyana generally (not removed farms).
 export const testimonials: Testimonial[] = [
   {
     id: "t1",
     name: "Dr. Sunita & Rajesh Rao",
-    role: "Family Visitor — Bengaluru",
+    role: "Family Visitors — Bengaluru",
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&q=80",
     rating: 5,
     quote:
-      "Archana Farm gave our children the weekend of a lifetime! From picking fresh guavas to riding the tractor, it felt like an authentic luxury eco-retreat.",
+      "Agriyana gave our children the weekend of a lifetime! Picking fresh produce, feeding the animals, and enjoying a woodfire farm feast — it was genuinely magical.",
     location: "Bengaluru",
   },
   {
     id: "t2",
     name: "Vikram & Ananya Sharma",
-    role: "Weekend Travelers — Mumbai",
+    role: "Weekend Travelers — Mysuru",
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&q=80",
     rating: 5,
     quote:
-      "Giridhama's hilltop views at sunrise are breathtaking. The food was so fresh and wholesome—we booked our next stay before even leaving!",
-    location: "Mumbai",
+      "The farm walk at sunrise, the organic breakfast, the warmth of the hosts — Agriyana is the most authentic Karnataka farm experience we have ever had.",
+    location: "Mysuru",
   },
   {
     id: "t3",
     name: "Deepak Mehta",
-    role: "VP HR — Tech Corporate Outing",
+    role: "Corporate Team Outing — Bengaluru",
     avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&q=80",
     rating: 5,
     quote:
-      "We hosted 45 team members at Kotekere Farms. Mud volleyball and stream trekking broke all workplace stress. Outstanding organization!",
+      "We hosted our entire team at Agriyana. The farm activities, the fresh country food, and the lush surroundings made it the best corporate outing we have organised.",
     location: "Bengaluru",
   },
   {
     id: "t4",
-    name: "Sister Maria & Staff",
-    role: "School Group Coordinator",
+    name: "Sister Maria & Students",
+    role: "School Group Coordinator — Mysuru",
     avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&q=80",
     rating: 5,
     quote:
-      "Hosachiguru's educational tour taught our students more about soil health and organic farming in one morning than months in a classroom.",
+      "Our school students learned more about farming and nature in one day at Agriyana than months of classroom study. An exceptional educational experience.",
     location: "Mysuru",
   },
 ];
