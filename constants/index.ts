@@ -34,9 +34,8 @@ export const NAV_LINKS = [
 ];
 
 export const SOCIAL_LINKS = {
-  instagram: "https://instagram.com/agriyana",
-  facebook: "https://facebook.com/agriyana",
-  youtube: "https://youtube.com/agriyana",
-  twitter: "https://twitter.com/agriyana",
+  instagram: "https://www.instagram.com/agriyana_tourism/",
+  facebook: "https://www.facebook.com/people/Agriyana-Tourism/61576210764893/",
+  youtube: "https://www.youtube.com/@Agriyanatourism",
   whatsapp: "https://wa.me/919945051194",
 };
