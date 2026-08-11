@@ -151,7 +151,7 @@ export default function FeaturedDestinationsSection() {
                       className="px-2.5 py-1 rounded-lg text-[11px] font-medium"
                       style={{ background: farm.accentColorLight, color: farm.accentColor }}
                     >
-                      {act.emoji} {act.name}
+                      • {act.name}
                     </span>
                   ))}
                 </div>
