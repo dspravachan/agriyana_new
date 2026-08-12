@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-archana-images.js",
+    "prebuild": "node scripts/copy-archana-images.js",
+    "copy-images": "node scripts/copy-archana-images.js",
     "dev": "next dev",
     "build": "next build",
     "export": "next build",

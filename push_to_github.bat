@@ -6,6 +6,10 @@ echo ========================================================
 cd /d "%~dp0"
 
 echo.
+echo [0/4] Copying Archana Farm images to public folder...
+node "%~dp0scripts\copy-archana-images.js"
+
+echo.
 echo [1/4] Staging all project files...
 git add -A
 

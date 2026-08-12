@@ -46,27 +46,27 @@ export const galleryItems: GalleryItem[] = [
   // ── Archana Farm ──
   {
     id: "g5",
-    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80",
-    alt: "Archana Farm — Golden Fields at Sunrise",
+    image: "/farms/archana-farm/cover.jpg",
+    alt: "Archana Farm — Visitor Group with Agriyana Banner",
     category: "Landscape",
   },
   {
     id: "g6",
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=1200&q=80",
-    alt: "Archana Farm — Organic Vegetable Harvest",
+    image: "/farms/archana-farm/img1.jpg",
+    alt: "Archana Farm — Official Farm Tour Sign Board & Visitors",
     category: "Farming",
   },
   {
     id: "g7",
-    image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=80",
-    alt: "Archana Farm — Traditional Farm-to-Table Meal",
-    category: "Food",
+    image: "/farms/archana-farm/img2.jpg",
+    alt: "Archana Farm — Guided Farm Walk & Tree Canopy Tour",
+    category: "Activities",
   },
   {
     id: "g8",
-    image: "https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?w=1200&q=80",
-    alt: "Archana Farm — Heritage Farm Accommodation",
-    category: "Accommodation",
+    image: "/farms/archana-farm/img3.jpg",
+    alt: "Archana Farm — Organic Black Pepper Plantation Tour",
+    category: "Farming",
   },
 ];
 
