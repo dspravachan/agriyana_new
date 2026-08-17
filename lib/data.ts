@@ -4,6 +4,7 @@ import type {
   WhyItem,
   Stat,
   Testimonial,
+  TeamMember,
 } from "@/types";
 
 // ─── ACHIEVEMENTS ─────────────────────────────────────────────────────────────
@@ -165,3 +166,44 @@ export const testimonials: Testimonial[] = [
     location: "Mysuru",
   },
 ];
+
+// ─── TEAM MEMBERS ─────────────────────────────────────────────────────────────
+export const teamMembers: TeamMember[] = [
+  {
+    id: "tm-1",
+    name: "Mr. Naveen R. S.",
+    designation: "Managing Director",
+    image: "/members/naveen-r-s.jpg",
+    imageAlt: "Mr. Naveen R. S. - Managing Director, Agriyana Tourism",
+    bio: "Pioneering agri-tourism vision, leading strategic partnerships, and guiding Agriyana's mission to connect urban visitors with authentic rural experiences.",
+    email: "info@agriyana.com",
+    mobile: "+91 88847 64464",
+  },
+  {
+    id: "tm-2",
+    name: "Mr. Harsha D. N.",
+    designation: "Chief Executive Officer (CEO)",
+    image: "/members/harsha-d-n.jpeg",
+    imageAlt: "Mr. Harsha D. N. - Chief Executive Officer (CEO), Agriyana Tourism",
+    bio: "Driving operational growth, business development, and sustainable farm tourism model implementation across Karnataka destinations.",
+    email: "agriyana25@gmail.com",
+    mobile: "+91 99450 51194",
+  },
+  {
+    id: "tm-3",
+    name: "Ms. Pooja M. S.",
+    designation: "Chief Technology Officer (CTO)",
+    image: "/members/pooja-m-s.jpeg",
+    imageAlt: "Ms. Pooja M. S. - Chief Technology Officer (CTO), Agriyana Tourism",
+    bio: "Leading Agriyana's digital initiatives, web platform architecture, and technological innovations to streamline farm bookings and guest experiences.",
+  },
+  {
+    id: "tm-4",
+    name: "Ms. Archana C. S.",
+    designation: "Operations Manager",
+    image: "/members/archana-c-s.jpeg",
+    imageAlt: "Ms. Archana C. S. - Operations Manager, Agriyana Tourism",
+    bio: "Overseeing day-to-day farm visit logistics, visitor engagement, guest hospitality, and partner farm quality standards.",
+  },
+];
+

@@ -19,6 +19,7 @@ import {
   Globe,
 } from "lucide-react";
 import { SITE_NAME, SITE_TAGLINE, CONTACT } from "@/constants";
+import TeamSection from "@/components/sections/TeamSection";
 
 export const metadata: Metadata = {
   title: `About Us | ${SITE_NAME} Tourism Private Limited`,
@@ -387,6 +388,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* ── Team Section ───────────────────────────────────────────── */}
+      <TeamSection />
 
       {/* ── Company Responsibilities ─────────────────────────────────── */}
       <section

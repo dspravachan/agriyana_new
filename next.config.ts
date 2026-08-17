@@ -31,6 +31,35 @@ try {
   console.error("Error auto-copying Archana Farm images:", e);
 }
 
+// ─── Auto-Copy Team Members Assets ────────────────────────────────────────
+try {
+  const membersSourceDir = "C:\\Users\\User\\OneDrive\\Desktop\\AGRIYANA WEB\\Agriyana_images\\members";
+  const membersTargetDir = path.join(process.cwd(), "public", "members");
+
+  if (fs.existsSync(membersSourceDir)) {
+    if (!fs.existsSync(membersTargetDir)) {
+      fs.mkdirSync(membersTargetDir, { recursive: true });
+    }
+
+    const memberMapping = [
+      { subFolder: "Managing Director", src: "naveen-r-s.jpg", dest: "naveen-r-s.jpg" },
+      { subFolder: "ceo", src: "harsha-d-n.jpeg", dest: "harsha-d-n.jpeg" },
+      { subFolder: "cto", src: "pooja-m-s.jpeg", dest: "pooja-m-s.jpeg" },
+      { subFolder: "operation_manager", src: "archana-c-s.jpeg", dest: "archana-c-s.jpeg" },
+    ];
+
+    for (const item of memberMapping) {
+      const srcPath = path.join(membersSourceDir, item.subFolder, item.src);
+      const destPath = path.join(membersTargetDir, item.dest);
+      if (fs.existsSync(srcPath)) {
+        fs.copyFileSync(srcPath, destPath);
+      }
+    }
+  }
+} catch (e) {
+  console.error("Error auto-copying Team Members images:", e);
+}
+
 const nextConfig: NextConfig = {
   // ─── Static Export for Hostinger ─────────────────────────────────────────
   // Generates a fully static HTML/CSS/JS build that can be uploaded to any

@@ -59,6 +59,18 @@ export interface Testimonial {
   location: string;
 }
 
+export interface TeamMember {
+  id: string;
+  name: string;
+  designation: string;
+  image: string;
+  imageAlt: string;
+  bio?: string;
+  email?: string;
+  mobile?: string;
+}
+
+
 // ─── Agri Tourism Types ────────────────────────────────────────────────────────
 
 export interface FarmActivity {
