@@ -60,6 +60,9 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
+  verification: {
+    google: "drKZ28_qhxFn5JJ8Vl-TX5eooLTzHwemoTC6if-BNlo",
+  },
 };
 
 export default function RootLayout({

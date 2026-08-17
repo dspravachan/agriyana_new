@@ -60,6 +60,22 @@ try {
   console.error("Error auto-copying Team Members images:", e);
 }
 
+// ─── Auto-Copy Event Poster Assets ────────────────────────────────────────
+try {
+  const posterSource = "C:\\Users\\User\\OneDrive\\Desktop\\WhatsApp Image 2026-08-15 at 4.35.01 PM.jpeg";
+  const eventsTargetDir = path.join(process.cwd(), "public", "events");
+
+  if (!fs.existsSync(eventsTargetDir)) {
+    fs.mkdirSync(eventsTargetDir, { recursive: true });
+  }
+
+  if (fs.existsSync(posterSource)) {
+    fs.copyFileSync(posterSource, path.join(eventsTargetDir, "nati-habba-poster.jpeg"));
+  }
+} catch (e) {
+  console.error("Error auto-copying Event poster image:", e);
+}
+
 const nextConfig: NextConfig = {
   // ─── Static Export for Hostinger ─────────────────────────────────────────
   // Generates a fully static HTML/CSS/JS build that can be uploaded to any

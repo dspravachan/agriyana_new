@@ -24,6 +24,7 @@ export const CONTACT = {
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Destinations", href: "/farms" },
+  { label: "Events", href: "/events/nati-habba" },
   { label: "Day Visits", href: "/day-visits" },
   { label: "Farm Stays", href: "/farm-stays" },
   { label: "Educational Tours", href: "/educational-tours" },

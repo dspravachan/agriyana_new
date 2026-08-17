@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/sections/HeroSection";
+import UpcomingEventSection from "@/components/sections/UpcomingEventSection";
 import FeaturedDestinationsSection from "@/components/sections/FeaturedDestinationsSection";
 import ActivitiesSection from "@/components/sections/ActivitiesSection";
 import WhyChooseSection from "@/components/sections/WhyChooseSection";
@@ -47,6 +48,7 @@ export default function HomePage() {
       />
 
       <HeroSection />
+      <UpcomingEventSection />
       <FeaturedDestinationsSection />
       <ActivitiesSection />
       <WhyChooseSection />

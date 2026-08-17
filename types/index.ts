@@ -70,6 +70,61 @@ export interface TeamMember {
   mobile?: string;
 }
 
+export interface EventHighlight {
+  title: string;
+  description: string;
+  titleKannada?: string;
+}
+
+export interface EventAttraction {
+  title: string;
+  titleKannada?: string;
+  description?: string;
+}
+
+export interface AgriyanaEvent {
+  id: string;
+  slug: string;
+  name: string;
+  nameKannada: string;
+  subtitle: string;
+  subtitleKannada: string;
+  tagline: string;
+  taglineKannada: string;
+  organizers: string[];
+  organizersKannada: string;
+  date: string; // YYYY-MM-DD
+  formattedDate: string;
+  formattedDateKannada: string;
+  time: string;
+  timeKannada: string;
+  venue: {
+    name: string;
+    nameKannada: string;
+    address: string;
+    fullAddress: string;
+    fullAddressKannada: string;
+    mapUrl: string;
+  };
+  registrationFee: {
+    amount: number;
+    formatted: string;
+    formattedKannada: string;
+    note: string;
+  };
+  contact: {
+    phone: string;
+    phoneDisplay: string;
+    website: string;
+  };
+  posterImage: string;
+  posterAlt: string;
+  specialties: EventHighlight[];
+  attractions: EventAttraction[];
+  circleSlogans: { en: string; kn: string }[];
+  isFeatured: boolean;
+}
+
 
 // ─── Agri Tourism Types ────────────────────────────────────────────────────────
 
