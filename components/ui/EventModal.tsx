@@ -33,6 +33,7 @@ interface EventModalProps {
 
 export default function EventModal({ event, isOpen, onClose }: EventModalProps) {
   const [activeTab, setActiveTab] = useState<"details" | "poster">("details");
+  const [posterLang, setPosterLang] = useState<"en" | "kn">("en");
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -52,6 +53,16 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
   }, [isOpen, onClose]);
 
   if (!isOpen || !event) return null;
+
+  const activePosterImage =
+    posterLang === "en"
+      ? event.posterImageEn || event.posterImage
+      : event.posterImage;
+
+  const activePosterAlt =
+    posterLang === "en"
+      ? event.posterAltEn || event.posterAlt
+      : event.posterAlt;
 
   const handleShare = () => {
     if (navigator.share) {
@@ -97,7 +108,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                   Upcoming Event
                 </span>
                 <h3 className="font-serif text-lg font-bold text-white truncate max-w-[200px] sm:max-w-xs md:max-w-md">
-                  {event.nameKannada} ({event.name})
+                  {event.name} ({event.nameKannada})
                 </h3>
               </div>
 
@@ -161,10 +172,35 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
               {activeTab === "poster" ? (
                 /* Full Poster View Mode */
                 <div className="flex flex-col items-center justify-center space-y-4">
-                  <div className="relative w-full max-w-2xl aspect-[1/1.42] rounded-2xl overflow-hidden shadow-2xl border border-[#c4d6bd] bg-[#0d1f0e]">
+                  {/* Poster Language Switcher Pills */}
+                  <div className="flex items-center gap-2 bg-[#122414] p-1.5 rounded-2xl border border-white/10 shadow-md">
+                    <span className="text-xs font-semibold text-white/80 px-3">Select Poster Version:</span>
+                    <button
+                      onClick={() => setPosterLang("en")}
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                        posterLang === "en"
+                          ? "bg-[#2d6138] text-white shadow-md border border-white/20"
+                          : "text-white/60 hover:text-white"
+                      }`}
+                    >
+                      🇬🇧 English Poster
+                    </button>
+                    <button
+                      onClick={() => setPosterLang("kn")}
+                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                        posterLang === "kn"
+                          ? "bg-[#2d6138] text-white shadow-md border border-white/20"
+                          : "text-white/60 hover:text-white"
+                      }`}
+                    >
+                      🇮🇳 ಕನ್ನಡ Poster
+                    </button>
+                  </div>
+
+                  <div className="relative w-full max-w-2xl aspect-[1/1.38] rounded-2xl overflow-hidden shadow-2xl border border-[#c4d6bd] bg-[#0d1f0e] flex items-center justify-center p-2">
                     <Image
-                      src={event.posterImage}
-                      alt={event.posterAlt}
+                      src={activePosterImage}
+                      alt={activePosterAlt}
                       fill
                       priority
                       className="object-contain"
@@ -173,19 +209,28 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                   </div>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <a
-                      href={event.posterImage}
+                      href={activePosterImage}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn btn-outline text-xs font-semibold py-2.5 px-4 bg-white"
                     >
-                      <ZoomIn className="w-4 h-4 text-[#2d6138]" /> Open Full Image
+                      <ZoomIn className="w-4 h-4 text-[#2d6138]" /> Open High Resolution Image
                     </a>
+                    {event.posterImageEn && (
+                      <a
+                        href={event.posterImageEn}
+                        download="Agriyana-Nati-Habba-2026-Poster-English.png"
+                        className="btn btn-primary text-xs font-semibold py-2.5 px-4"
+                      >
+                        <Download className="w-4 h-4" /> Download English Poster
+                      </a>
+                    )}
                     <a
                       href={event.posterImage}
-                      download="Agriyana-Nati-Habba-2026-Poster.jpeg"
+                      download="Agriyana-Nati-Habba-2026-Poster-Kannada.jpeg"
                       className="btn btn-secondary text-xs font-semibold py-2.5 px-4"
                     >
-                      <Download className="w-4 h-4" /> Download Poster
+                      <Download className="w-4 h-4" /> Download Kannada Poster
                     </a>
                   </div>
                 </div>
@@ -194,16 +239,39 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   {/* Left Poster Thumbnail Column */}
                   <div className="lg:col-span-5 flex flex-col items-center">
+                    {/* Switcher above thumbnail */}
+                    <div className="w-full flex items-center justify-between mb-2 bg-[#122414] p-1.5 rounded-xl text-xs font-semibold text-white">
+                      <span className="text-white/70 text-[11px] pl-2 font-medium">Poster:</span>
+                      <div className="flex items-center gap-1">
+                        <button
+                          onClick={() => setPosterLang("en")}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                            posterLang === "en" ? "bg-[#2d6138] text-white" : "text-white/60 hover:text-white"
+                          }`}
+                        >
+                          🇬🇧 EN
+                        </button>
+                        <button
+                          onClick={() => setPosterLang("kn")}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold ${
+                            posterLang === "kn" ? "bg-[#2d6138] text-white" : "text-white/60 hover:text-white"
+                          }`}
+                        >
+                          🇮🇳 KN
+                        </button>
+                      </div>
+                    </div>
+
                     <div
                       onClick={() => setActiveTab("poster")}
-                      className="group relative w-full aspect-[1/1.42] rounded-2xl overflow-hidden shadow-xl border-2 border-[#122414]/20 cursor-pointer bg-[#0d1f0e] transition-transform duration-300 hover:scale-[1.01]"
+                      className="group relative w-full aspect-[1/1.38] rounded-2xl overflow-hidden shadow-xl border-2 border-[#122414]/20 cursor-pointer bg-[#0d1f0e] transition-transform duration-300 hover:scale-[1.01] flex items-center justify-center p-1"
                     >
                       <Image
-                        src={event.posterImage}
-                        alt={event.posterAlt}
+                        src={activePosterImage}
+                        alt={activePosterAlt}
                         fill
                         priority
-                        className="object-cover group-hover:opacity-95 transition-opacity"
+                        className="object-contain group-hover:scale-105 transition-transform duration-300"
                         sizes="(max-width: 1024px) 100vw, 400px"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-center p-4">

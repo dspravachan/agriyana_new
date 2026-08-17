@@ -118,7 +118,9 @@ export interface AgriyanaEvent {
     website: string;
   };
   posterImage: string;
+  posterImageEn?: string;
   posterAlt: string;
+  posterAltEn?: string;
   specialties: EventHighlight[];
   attractions: EventAttraction[];
   circleSlogans: { en: string; kn: string }[];

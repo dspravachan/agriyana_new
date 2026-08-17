@@ -37,7 +37,9 @@ export const EVENTS: AgriyanaEvent[] = [
       website: "www.agriyana.com",
     },
     posterImage: "/events/nati-habba-poster.jpeg",
-    posterAlt: "Agriyana & Archana Farm Present Nati Habba 2026 - Official Event Poster",
+    posterImageEn: "/events/nati-habba-poster-en.png",
+    posterAlt: "Agriyana & Archana Farm Present Nati Habba 2026 - Official Event Poster (Kannada)",
+    posterAltEn: "Agriyana & Archana Farm Present Nati Habba 2026 - Official Event Poster (English)",
     specialties: [
       {
         title: "Traditional Paddy Conservation",

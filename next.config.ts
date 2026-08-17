@@ -62,18 +62,22 @@ try {
 
 // ─── Auto-Copy Event Poster Assets ────────────────────────────────────────
 try {
-  const posterSource = "C:\\Users\\User\\OneDrive\\Desktop\\WhatsApp Image 2026-08-15 at 4.35.01 PM.jpeg";
+  const posterSourceKn = "C:\\Users\\User\\OneDrive\\Desktop\\WhatsApp Image 2026-08-15 at 4.35.01 PM.jpeg";
+  const posterSourceEn = "C:\\Users\\User\\.gemini\\antigravity\\brain\\c60b45e1-7c01-434d-8004-fe1b6253b565\\nati_habba_poster_english_1786989021038.png";
   const eventsTargetDir = path.join(process.cwd(), "public", "events");
 
   if (!fs.existsSync(eventsTargetDir)) {
     fs.mkdirSync(eventsTargetDir, { recursive: true });
   }
 
-  if (fs.existsSync(posterSource)) {
-    fs.copyFileSync(posterSource, path.join(eventsTargetDir, "nati-habba-poster.jpeg"));
+  if (fs.existsSync(posterSourceKn)) {
+    fs.copyFileSync(posterSourceKn, path.join(eventsTargetDir, "nati-habba-poster.jpeg"));
+  }
+  if (fs.existsSync(posterSourceEn)) {
+    fs.copyFileSync(posterSourceEn, path.join(eventsTargetDir, "nati-habba-poster-en.png"));
   }
 } catch (e) {
-  console.error("Error auto-copying Event poster image:", e);
+  console.error("Error auto-copying Event poster images:", e);
 }
 
 const nextConfig: NextConfig = {

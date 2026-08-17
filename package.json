@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/copy-archana-images.js && node scripts/copy-members-images.js",
-    "prebuild": "node scripts/copy-archana-images.js && node scripts/copy-members-images.js",
-    "copy-images": "node scripts/copy-archana-images.js && node scripts/copy-members-images.js",
+    "predev": "node scripts/copy-archana-images.js && node scripts/copy-members-images.js && node scripts/copy-event-images.js",
+    "prebuild": "node scripts/copy-archana-images.js && node scripts/copy-members-images.js && node scripts/copy-event-images.js",
+    "copy-images": "node scripts/copy-archana-images.js && node scripts/copy-members-images.js && node scripts/copy-event-images.js",
     "dev": "next dev",
     "build": "next build",
     "export": "next build",

@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { EVENTS, getEventBySlug } from "@/lib/events";
 import { SITE_NAME, SITE_URL } from "@/constants";
+import EventPosterCard from "@/components/ui/EventPosterCard";
 
 interface EventPageProps {
   params: Promise<{ slug: string }>;
@@ -125,27 +126,8 @@ export default async function DedicatedEventPage({ params }: EventPageProps) {
           <div className="rounded-3xl bg-white border border-[#e0e8d9] shadow-xl overflow-hidden mb-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
               {/* Poster Column */}
-              <div className="lg:col-span-5 bg-[#0d1f0e] p-6 sm:p-8 flex flex-col justify-center items-center">
-                <div className="relative w-full aspect-[1/1.42] max-w-md rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20">
-                  <Image
-                    src={event.posterImage}
-                    alt={event.posterAlt}
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 500px"
-                    quality={95}
-                  />
-                </div>
-                <div className="mt-4 flex flex-wrap gap-2 justify-center">
-                  <a
-                    href={event.posterImage}
-                    download="Agriyana-Nati-Habba-2026-Poster.jpeg"
-                    className="btn btn-secondary text-xs font-semibold py-2 px-4"
-                  >
-                    <Download className="w-4 h-4" /> Download Official Poster
-                  </a>
-                </div>
+              <div className="lg:col-span-5 bg-[#0d1f0e] p-5 sm:p-7 flex flex-col justify-center items-center">
+                <EventPosterCard event={event} />
               </div>
 
               {/* Details Column */}

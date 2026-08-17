@@ -26,6 +26,7 @@ export default function UpcomingEventSection() {
   const upcomingEvents = getUpcomingEvents();
   const [selectedEvent, setSelectedEvent] = useState<AgriyanaEvent | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [posterLang, setPosterLang] = useState<"en" | "kn">("en");
 
   // Requirement 9: If no upcoming events (date passed), don't display section
   if (!upcomingEvents || upcomingEvents.length === 0) {
@@ -38,6 +39,16 @@ export default function UpcomingEventSection() {
     setSelectedEvent(event);
     setIsModalOpen(true);
   };
+
+  const activePoster =
+    posterLang === "en"
+      ? featuredEvent.posterImageEn || featuredEvent.posterImage
+      : featuredEvent.posterImage;
+
+  const activePosterAlt =
+    posterLang === "en"
+      ? featuredEvent.posterAltEn || featuredEvent.posterAlt
+      : featuredEvent.posterAlt;
 
   return (
     <section
@@ -84,10 +95,10 @@ export default function UpcomingEventSection() {
           </div>
 
           <h2 className="display-heading mt-2 mb-4">
-            Join Us For <span className="font-serif italic text-[#2d6138]">{featuredEvent.nameKannada}</span>
+            Join Us For <span className="font-serif italic text-[#2d6138]">{featuredEvent.name}</span>
             <br />
             <span className="text-xl sm:text-2xl font-sans font-semibold text-[#374151]">
-              ({featuredEvent.name} — {featuredEvent.subtitle})
+              ({featuredEvent.nameKannada} — {featuredEvent.subtitle})
             </span>
           </h2>
 
@@ -109,30 +120,57 @@ export default function UpcomingEventSection() {
           }}
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-            {/* Left Column: Official Poster Image (Clickable with Lightbox Trigger) */}
+            {/* Left Column: Official Poster Image with Language Switcher */}
             <div className="lg:col-span-5 relative bg-[#0d1f0e] p-4 sm:p-6 flex flex-col justify-center items-center group">
+              {/* Language Switcher Bar for Poster */}
+              <div className="w-full flex items-center justify-between mb-3 bg-black/40 backdrop-blur-md p-1.5 rounded-xl border border-white/15 text-xs font-semibold text-white z-20">
+                <span className="text-white/70 pl-2 text-[11px] uppercase tracking-wider font-medium">Poster Language:</span>
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => setPosterLang("en")}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                      posterLang === "en"
+                        ? "bg-[#2d6138] text-white shadow-md border border-white/20"
+                        : "text-white/60 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    🇬🇧 English
+                  </button>
+                  <button
+                    onClick={() => setPosterLang("kn")}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                      posterLang === "kn"
+                        ? "bg-[#2d6138] text-white shadow-md border border-white/20"
+                        : "text-white/60 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    🇮🇳 ಕನ್ನಡ
+                  </button>
+                </div>
+              </div>
+
+              {/* Poster Card - Using object-contain so NO text is cropped */}
               <div
                 onClick={() => handleOpenModal(featuredEvent)}
-                className="relative w-full aspect-[1/1.42] max-w-sm rounded-2xl overflow-hidden shadow-2xl cursor-pointer border-2 border-white/20 transition-all duration-500 group-hover:scale-[1.02] group-hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+                className="relative w-full aspect-[1/1.38] max-w-sm rounded-2xl overflow-hidden shadow-2xl cursor-pointer border-2 border-white/20 transition-all duration-500 group-hover:scale-[1.01] bg-[#071208] flex items-center justify-center p-1"
                 role="button"
                 tabIndex={0}
-                aria-label={`View official poster and details for ${featuredEvent.name}`}
+                aria-label={`View official ${posterLang === "en" ? "English" : "Kannada"} poster and details for ${featuredEvent.name}`}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") handleOpenModal(featuredEvent);
                 }}
               >
-                {/* Requirement 1 & 7 & 10: Exact original poster image with correct aspect ratio */}
                 <Image
-                  src={featuredEvent.posterImage}
-                  alt={featuredEvent.posterAlt}
+                  src={activePoster}
+                  alt={activePosterAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 450px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-contain transition-transform duration-700 group-hover:scale-105"
                   quality={95}
                 />
 
                 {/* Hover overlay hint */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5 text-center">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 text-center pointer-events-none">
                   <span className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-white text-[#0d1f0e] shadow-lg group-hover:bg-[#2d6138] group-hover:text-white transition-all">
                     <ZoomIn className="w-4 h-4 text-[#2d6138] group-hover:text-white" />
                     Click to View Full Poster &amp; Details
@@ -140,8 +178,8 @@ export default function UpcomingEventSection() {
                 </div>
               </div>
 
-              <p className="text-white/60 text-xs mt-3 font-medium text-center italic">
-                Official Event Poster • Touch / Click image to expand
+              <p className="text-white/70 text-xs mt-3 font-medium text-center">
+                Official Event Poster ({posterLang === "en" ? "English Version" : "Kannada Original"}) • Click image to expand
               </p>
             </div>
 
