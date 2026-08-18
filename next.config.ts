@@ -63,11 +63,29 @@ try {
 // ─── Auto-Copy Event Poster Assets ────────────────────────────────────────
 try {
   const posterSourceKn = "C:\\Users\\User\\OneDrive\\Desktop\\WhatsApp Image 2026-08-15 at 4.35.01 PM.jpeg";
-  const posterSourceEn = "C:\\Users\\User\\.gemini\\antigravity\\brain\\c60b45e1-7c01-434d-8004-fe1b6253b565\\nati_habba_poster_english_1786989021038.png";
+  let posterSourceEn = "C:\\Users\\User\\.gemini\\antigravity\\brain\\c60b45e1-7c01-434d-8004-fe1b6253b565\\nati_habba_poster_english_1786989021038.png";
   const eventsTargetDir = path.join(process.cwd(), "public", "events");
 
   if (!fs.existsSync(eventsTargetDir)) {
     fs.mkdirSync(eventsTargetDir, { recursive: true });
+  }
+
+  if (!fs.existsSync(posterSourceEn)) {
+    const brainDir = "C:\\Users\\User\\.gemini\\antigravity\\brain";
+    if (fs.existsSync(brainDir)) {
+      const dirs = fs.readdirSync(brainDir);
+      for (const d of dirs) {
+        const p = path.join(brainDir, d);
+        if (fs.statSync(p).isDirectory()) {
+          const files = fs.readdirSync(p);
+          const found = files.find((f: string) => f.startsWith("nati_habba_poster_english") && f.endsWith(".png"));
+          if (found) {
+            posterSourceEn = path.join(p, found);
+            break;
+          }
+        }
+      }
+    }
   }
 
   if (fs.existsSync(posterSourceKn)) {
@@ -79,6 +97,7 @@ try {
 } catch (e) {
   console.error("Error auto-copying Event poster images:", e);
 }
+
 
 const nextConfig: NextConfig = {
   // ─── Static Export for Hostinger ─────────────────────────────────────────
@@ -98,7 +117,7 @@ const nextConfig: NextConfig = {
   // component still handles lazy loading, srcSet, and sizes correctly.
   images: {
     unoptimized: true,
-    qualities: [75, 85, 90],
+    qualities: [75, 85, 90, 95],
     remotePatterns: [
       {
         protocol: "https",
