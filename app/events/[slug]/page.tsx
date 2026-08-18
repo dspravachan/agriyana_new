@@ -126,14 +126,14 @@ export default async function DedicatedEventPage({ params }: EventPageProps) {
           <div className="rounded-3xl bg-white border border-[#e0e8d9] shadow-xl overflow-hidden mb-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
               {/* Poster Column */}
-              <div className="lg:col-span-5 bg-[#0d1f0e] p-5 sm:p-7 flex flex-col justify-center items-center">
+              <div className="lg:col-span-5 bg-[#0d1f0e] p-3.5 sm:p-7 flex flex-col justify-center items-center">
                 <EventPosterCard event={event} />
               </div>
 
               {/* Details Column */}
-              <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+              <div className="lg:col-span-7 p-4 sm:p-10 flex flex-col justify-between space-y-5 sm:space-y-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#122414] text-[#9dcea8] text-xs font-bold uppercase tracking-wider mb-4 border border-white/10">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#122414] text-[#9dcea8] text-xs font-bold uppercase tracking-wider mb-3 sm:mb-4 border border-white/10">
                     <Wheat className="w-3.5 h-3.5 text-[#f0bc60]" />
                     <span>Upcoming Event</span>
                   </div>
@@ -142,30 +142,30 @@ export default async function DedicatedEventPage({ params }: EventPageProps) {
                     {event.organizersKannada}
                   </p>
 
-                  <h1 className="font-serif text-3xl sm:text-4xl font-extrabold text-[#112313] leading-tight mb-2">
+                  <h1 className="font-serif text-2xl sm:text-4xl font-extrabold text-[#112313] leading-tight mb-2">
                     {event.nameKannada}
                   </h1>
 
-                  <p className="text-xl font-serif font-bold text-[#2d6138] mb-3">
+                  <p className="text-lg sm:text-xl font-serif font-bold text-[#2d6138] mb-3">
                     {event.name} — {event.subtitleKannada}
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#f4f8f1] border border-[#d8e7d2] text-sm text-[#374151] italic mb-6">
+                  <div className="p-3 sm:p-4 rounded-2xl bg-[#f4f8f1] border border-[#d8e7d2] text-xs sm:text-sm text-[#374151] italic mb-5 sm:mb-6">
                     &ldquo;{event.taglineKannada}&rdquo;
                   </div>
 
                   {/* Fact Grid */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
                     {/* Date */}
-                    <div className="p-4 rounded-2xl bg-[#fafcf8] border border-[#e2ebd9] flex items-start gap-3">
-                      <div className="p-2.5 rounded-xl bg-[#eef5eb] text-[#2d6138] shrink-0">
-                        <Calendar className="w-5 h-5" />
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-[#fafcf8] border border-[#e2ebd9] flex items-start gap-3">
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#eef5eb] text-[#2d6138] shrink-0">
+                        <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">
                           Date / ದಿನಾಂಕ
                         </span>
-                        <p className="text-sm font-bold text-[#112313]">
+                        <p className="text-xs sm:text-sm font-bold text-[#112313]">
                           {event.formattedDateKannada}
                         </p>
                         <p className="text-xs text-[#6b7280]">{event.formattedDate}</p>
@@ -173,29 +173,29 @@ export default async function DedicatedEventPage({ params }: EventPageProps) {
                     </div>
 
                     {/* Time */}
-                    <div className="p-4 rounded-2xl bg-[#fafcf8] border border-[#e2ebd9] flex items-start gap-3">
-                      <div className="p-2.5 rounded-xl bg-[#eef5eb] text-[#2d6138] shrink-0">
-                        <Clock className="w-5 h-5" />
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-[#fafcf8] border border-[#e2ebd9] flex items-start gap-3">
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#eef5eb] text-[#2d6138] shrink-0">
+                        <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">
                           Time / ಸಮಯ
                         </span>
-                        <p className="text-sm font-bold text-[#112313]">{event.timeKannada}</p>
+                        <p className="text-xs sm:text-sm font-bold text-[#112313]">{event.timeKannada}</p>
                         <p className="text-xs text-[#6b7280]">{event.time}</p>
                       </div>
                     </div>
 
                     {/* Venue */}
-                    <div className="p-4 rounded-2xl bg-[#fafcf8] border border-[#e2ebd9] flex items-start gap-3 sm:col-span-2">
-                      <div className="p-2.5 rounded-xl bg-[#eef5eb] text-[#2d6138] shrink-0">
-                        <MapPin className="w-5 h-5" />
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-[#fafcf8] border border-[#e2ebd9] flex items-start gap-3 sm:col-span-2">
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#eef5eb] text-[#2d6138] shrink-0">
+                        <MapPin className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0">
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">
                           Venue / ಸ್ಥಳ
                         </span>
-                        <p className="text-sm font-bold text-[#112313] mb-1">
+                        <p className="text-xs sm:text-sm font-bold text-[#112313] mb-1">
                           {event.venue.fullAddressKannada}
                         </p>
                         <a
@@ -211,15 +211,15 @@ export default async function DedicatedEventPage({ params }: EventPageProps) {
                     </div>
 
                     {/* Fee */}
-                    <div className="p-4 rounded-2xl bg-[#fdf8ef] border border-[#f5e4c6] flex items-start gap-3">
-                      <div className="p-2.5 rounded-xl bg-[#f8ebd3] text-[#b36b00] shrink-0">
-                        <Ticket className="w-5 h-5" />
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-[#fdf8ef] border border-[#f5e4c6] flex items-start gap-3">
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#f8ebd3] text-[#b36b00] shrink-0">
+                        <Ticket className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a5608]">
                           Fee / ಶುಲ್ಕ
                         </span>
-                        <p className="text-base font-extrabold text-[#965600]">
+                        <p className="text-sm sm:text-base font-extrabold text-[#965600]">
                           {event.registrationFee.formattedKannada}
                         </p>
                         <p className="text-[11px] text-[#8a5608]">{event.registrationFee.note}</p>
@@ -227,9 +227,9 @@ export default async function DedicatedEventPage({ params }: EventPageProps) {
                     </div>
 
                     {/* Contact */}
-                    <div className="p-4 rounded-2xl bg-[#fafcf8] border border-[#e2ebd9] flex items-start gap-3">
-                      <div className="p-2.5 rounded-xl bg-[#eef5eb] text-[#2d6138] shrink-0">
-                        <Phone className="w-5 h-5" />
+                    <div className="p-3.5 sm:p-4 rounded-2xl bg-[#fafcf8] border border-[#e2ebd9] flex items-start gap-3">
+                      <div className="p-2 sm:p-2.5 rounded-xl bg-[#eef5eb] text-[#2d6138] shrink-0">
+                        <Phone className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-[#6b7280]">
@@ -237,7 +237,7 @@ export default async function DedicatedEventPage({ params }: EventPageProps) {
                         </span>
                         <a
                           href={`tel:${event.contact.phone}`}
-                          className="text-sm font-bold text-[#2d6138] hover:underline block"
+                          className="text-xs sm:text-sm font-bold text-[#2d6138] hover:underline block"
                         >
                           {event.contact.phoneDisplay}
                         </a>
@@ -255,10 +255,10 @@ export default async function DedicatedEventPage({ params }: EventPageProps) {
                 </div>
 
                 {/* Call to action */}
-                <div className="pt-2 flex flex-wrap gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row gap-3">
                   <a
                     href={`tel:${event.contact.phone}`}
-                    className="btn btn-primary flex-1 py-4 text-center text-xs uppercase tracking-wider font-bold shadow-lg"
+                    className="btn btn-primary w-full py-3.5 text-center text-xs uppercase tracking-wider font-bold shadow-lg justify-center"
                   >
                     <Phone className="w-4 h-4" /> Call to Register ({event.contact.phoneDisplay})
                   </a>

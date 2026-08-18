@@ -27,11 +27,11 @@ export default function EventPosterCard({ event, onOpenModal }: EventPosterCardP
   return (
     <div className="w-full flex flex-col items-center">
       {/* Poster Version Switcher */}
-      <div className="w-full flex items-center justify-between mb-3 bg-black/40 backdrop-blur-md p-1.5 rounded-xl border border-white/15 text-xs font-semibold text-white shadow-md">
-        <span className="text-white/80 pl-2 text-[11px] uppercase tracking-wider font-medium flex items-center gap-1">
+      <div className="w-full flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 mb-3 bg-black/40 backdrop-blur-md p-2 rounded-xl border border-white/15 text-xs font-semibold text-white shadow-md">
+        <span className="text-white/80 pl-1 text-[11px] uppercase tracking-wider font-medium flex items-center gap-1">
           <Globe className="w-3.5 h-3.5 text-[#9dcea8]" /> Poster Language:
         </span>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1.5">
           <button
             onClick={() => setPosterLang("en")}
             className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
@@ -40,7 +40,7 @@ export default function EventPosterCard({ event, onOpenModal }: EventPosterCardP
                 : "text-white/60 hover:text-white hover:bg-white/10"
             }`}
           >
-            🇬🇧 English
+            English
           </button>
           <button
             onClick={() => setPosterLang("kn")}
@@ -50,7 +50,7 @@ export default function EventPosterCard({ event, onOpenModal }: EventPosterCardP
                 : "text-white/60 hover:text-white hover:bg-white/10"
             }`}
           >
-            🇮🇳 ಕನ್ನಡ
+            ಕನ್ನಡ
           </button>
         </div>
       </div>

@@ -173,31 +173,33 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                 /* Full Poster View Mode */
                 <div className="flex flex-col items-center justify-center space-y-4">
                   {/* Poster Language Switcher Pills */}
-                  <div className="flex items-center gap-2 bg-[#122414] p-1.5 rounded-2xl border border-white/10 shadow-md">
-                    <span className="text-xs font-semibold text-white/80 px-3">Select Poster Version:</span>
-                    <button
-                      onClick={() => setPosterLang("en")}
-                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                        posterLang === "en"
-                          ? "bg-[#2d6138] text-white shadow-md border border-white/20"
-                          : "text-white/60 hover:text-white"
-                      }`}
-                    >
-                      🇬🇧 English Poster
-                    </button>
-                    <button
-                      onClick={() => setPosterLang("kn")}
-                      className={`px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                        posterLang === "kn"
-                          ? "bg-[#2d6138] text-white shadow-md border border-white/20"
-                          : "text-white/60 hover:text-white"
-                      }`}
-                    >
-                      🇮🇳 ಕನ್ನಡ Poster
-                    </button>
+                  <div className="flex flex-wrap items-center justify-center gap-2 bg-[#122414] p-1.5 rounded-2xl border border-white/10 shadow-md max-w-full">
+                    <span className="text-xs font-semibold text-white/80 px-2 sm:px-3">Select Poster Version:</span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => setPosterLang("en")}
+                        className={`px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                          posterLang === "en"
+                            ? "bg-[#2d6138] text-white shadow-md border border-white/20"
+                            : "text-white/60 hover:text-white"
+                        }`}
+                      >
+                        English Poster
+                      </button>
+                      <button
+                        onClick={() => setPosterLang("kn")}
+                        className={`px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                          posterLang === "kn"
+                            ? "bg-[#2d6138] text-white shadow-md border border-white/20"
+                            : "text-white/60 hover:text-white"
+                        }`}
+                      >
+                        ಕನ್ನಡ Poster
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="relative w-full max-w-2xl aspect-[1/1.38] rounded-2xl overflow-hidden shadow-2xl border border-[#c4d6bd] bg-[#0d1f0e] flex items-center justify-center p-2">
+                  <div className="relative w-full max-w-2xl aspect-[1/1.38] rounded-2xl overflow-hidden shadow-2xl border border-[#c4d6bd] bg-[#0d1f0e] flex items-center justify-center p-1.5">
                     <Image
                       src={activePosterImage}
                       alt={activePosterAlt}
@@ -207,12 +209,12 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                       sizes="(max-width: 768px) 100vw, 800px"
                     />
                   </div>
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 pt-2 w-full">
                     <a
                       href={activePosterImage}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-outline text-xs font-semibold py-2.5 px-4 bg-white"
+                      className="btn btn-outline text-xs font-semibold py-2.5 px-4 bg-white w-full sm:w-auto justify-center"
                     >
                       <ZoomIn className="w-4 h-4 text-[#2d6138]" /> Open High Resolution Image
                     </a>
@@ -220,7 +222,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                       <a
                         href={event.posterImageEn}
                         download="Agriyana-Nati-Habba-2026-Poster-English.png"
-                        className="btn btn-primary text-xs font-semibold py-2.5 px-4"
+                        className="btn btn-primary text-xs font-semibold py-2.5 px-4 w-full sm:w-auto justify-center"
                       >
                         <Download className="w-4 h-4" /> Download English Poster
                       </a>
@@ -228,7 +230,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                     <a
                       href={event.posterImage}
                       download="Agriyana-Nati-Habba-2026-Poster-Kannada.jpeg"
-                      className="btn btn-secondary text-xs font-semibold py-2.5 px-4"
+                      className="btn btn-secondary text-xs font-semibold py-2.5 px-4 w-full sm:w-auto justify-center"
                     >
                       <Download className="w-4 h-4" /> Download Kannada Poster
                     </a>
@@ -241,7 +243,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                   <div className="lg:col-span-5 flex flex-col items-center">
                     {/* Switcher above thumbnail */}
                     <div className="w-full flex items-center justify-between mb-2 bg-[#122414] p-1.5 rounded-xl text-xs font-semibold text-white">
-                      <span className="text-white/70 text-[11px] pl-2 font-medium">Poster:</span>
+                      <span className="text-white/70 text-[11px] pl-2 font-medium">Poster Version:</span>
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => setPosterLang("en")}
@@ -249,7 +251,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                             posterLang === "en" ? "bg-[#2d6138] text-white" : "text-white/60 hover:text-white"
                           }`}
                         >
-                          🇬🇧 EN
+                          English
                         </button>
                         <button
                           onClick={() => setPosterLang("kn")}
@@ -257,7 +259,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                             posterLang === "kn" ? "bg-[#2d6138] text-white" : "text-white/60 hover:text-white"
                           }`}
                         >
-                          🇮🇳 KN
+                          ಕನ್ನಡ
                         </button>
                       </div>
                     </div>
